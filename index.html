@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Membershop AI Importo Asistentas – UI maketas</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a30;
+      --panel2:#101f3a;
+      --text:#e8eefc;
+      --muted:#a9b7d6;
+      --line:#203357;
+      --accent:#6ee7ff;
+      --accent2:#a78bfa;
+      --good:#34d399;
+      --warn:#fbbf24;
+      --bad:#fb7185;
+      --chip:#16274a;
+      --shadow: 0 20px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(110,231,255,.12), transparent 60%),
+        radial-gradient(900px 700px at 85% 20%, rgba(167,139,250,.12), transparent 60%),
+        radial-gradient(1200px 900px at 60% 90%, rgba(52,211,153,.08), transparent 55%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:var(--accent)}
+    .app{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:16px;
+      padding:18px;
+      max-width: 1400px;
+      margin:0 auto;
+    }
+    header{
+      grid-column: 1 / -1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:16px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width: 320px;
+    }
+    .logo{
+      width:44px;
+      height:44px;
+      border-radius: 14px;
+      background:
+        radial-gradient(18px 18px at 30% 25%, rgba(110,231,255,.95), rgba(110,231,255,.1)),
+        radial-gradient(18px 18px at 70% 70%, rgba(167,139,250,.95), rgba(167,139,250,.1)),
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 10px 30px rgba(110,231,255,.08);
+    }
+    .brand h1{
+      font-size: 16px;
+      line-height:1.1;
+      margin:0;
+      letter-spacing:.2px;
+      font-weight: 750;
+    }
+    .brand .sub{
+      margin:2px 0 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .top-actions{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(16,31,58,.55);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.12);
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-weight: 650;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size: 13px;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(110,231,255,.35)}
+    .btn:active{transform: translateY(0px) scale(.99)}
+    .btn.primary{
+      border-color: rgba(110,231,255,.35);
+      background: linear-gradient(180deg, rgba(110,231,255,.18), rgba(255,255,255,.04));
+      box-shadow: 0 12px 30px rgba(110,231,255,.08);
+    }
+    .btn.ghost{
+      background: rgba(16,31,58,.35);
+    }
+    .btn.danger{
+      border-color: rgba(251,113,133,.35);
+      background: linear-gradient(180deg, rgba(251,113,133,.16), rgba(255,255,255,.03));
+    }
+
+    /* Sidebar */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      height: calc(100vh - 120px);
+      position: sticky;
+      top: 88px;
+      overflow:auto;
+    }
+    .side-title{
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: var(--muted);
+      margin: 4px 2px 10px 2px;
+    }
+    .steps{
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .step{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(16,31,58,.35);
+      border-radius: 14px;
+      padding: 10px 10px;
+      cursor:pointer;
+      transition: border-color .2s ease, background .2s ease;
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+    }
+    .step:hover{border-color: rgba(110,231,255,.25)}
+    .step.active{
+      border-color: rgba(110,231,255,.45);
+      background: rgba(16,31,58,.55);
+      box-shadow: 0 14px 26px rgba(0,0,0,.22);
+    }
+    .step .num{
+      width: 28px; height:28px;
+      border-radius: 10px;
+      display:grid; place-items:center;
+      background: rgba(110,231,255,.12);
+      border: 1px solid rgba(110,231,255,.25);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+    .step .meta{flex:1}
+    .step .name{
+      margin:0;
+      font-size: 13px;
+      font-weight: 750;
+      letter-spacing:.2px;
+    }
+    .step .desc{
+      margin: 4px 0 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(22,39,74,.55);
+      color: var(--muted);
+      margin-top: 8px;
+      width: fit-content;
+    }
+    .badge.good{border-color: rgba(52,211,153,.35); color: rgba(52,211,153,.95); background: rgba(52,211,153,.08)}
+    .badge.warn{border-color: rgba(251,191,36,.35); color: rgba(251,191,36,.95); background: rgba(251,191,36,.08)}
+    .badge.bad{border-color: rgba(251,113,133,.35); color: rgba(251,113,133,.95); background: rgba(251,113,133,.08)}
+
+    /* Content */
+    .content{
+      display:flex;
+      flex-direction:column;
+      gap: 16px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .head{
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .card .head h2{
+      margin:0;
+      font-size: 15px;
+      letter-spacing: .2px;
+      font-weight: 800;
+    }
+    .card .head p{
+      margin: 6px 0 0 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      max-width: 70ch;
+      line-height: 1.35;
+    }
+    .card .body{padding: 14px 16px}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 12px;
+    }
+    .col-4{grid-column: span 4}
+    .col-5{grid-column: span 5}
+    .col-6{grid-column: span 6}
+    .col-7{grid-column: span 7}
+    .col-8{grid-column: span 8}
+    .col-12{grid-column: span 12}
+
+    .box{
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(16,31,58,.35);
+      border-radius: var(--radius2);
+      padding: 12px;
+    }
+    .box h3{
+      margin:0;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing:.2px;
+    }
+    .box p{margin: 6px 0 0 0; color: var(--muted); font-size: 12.5px; line-height:1.35}
+    .kpi{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 10px;
+    }
+    .kpi .val{
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: .3px;
+    }
+    .kpi .hint{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .kpi .trend{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(52,211,153,.3);
+      background: rgba(52,211,153,.08);
+      color: rgba(52,211,153,.95);
+      height: fit-content;
+      white-space:nowrap;
+    }
+    .kpi .trend.warn{
+      border-color: rgba(251,191,36,.35);
+      background: rgba(251,191,36,.08);
+      color: rgba(251,191,36,.95);
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+    }
+    label{
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input[type="text"], input[type="number"], select, textarea{
+      width:100%;
+      padding: 10px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,14,26,.55);
+      color: var(--text);
+      outline:none;
+      font-size: 13px;
+    }
+    textarea{min-height: 92px; resize: vertical}
+    input::placeholder, textarea::placeholder{color: rgba(169,183,214,.6)}
+    .hint{
+      font-size: 11.5px;
+      color: rgba(169,183,214,.85);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .drop{
+      border: 1px dashed rgba(110,231,255,.35);
+      background: rgba(110,231,255,.06);
+      border-radius: var(--radius2);
+      padding: 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .drop .left{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+    }
+    .ic{
+      width: 44px; height:44px;
+      border-radius: 14px;
+      border: 1px solid rgba(110,231,255,.25);
+      background: rgba(110,231,255,.10);
+      display:grid; place-items:center;
+      color: var(--accent);
+      font-weight: 900;
+      font-family: var(--mono);
+    }
+    .drop .title{
+      font-weight: 900;
+      margin:0;
+      font-size: 13px;
+    }
+    .drop .sub{
+      margin: 4px 0 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.25;
+    }
+
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(16,31,58,.25);
+    }
+    th, td{
+      padding: 10px 10px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      font-size: 12.5px;
+      vertical-align: top;
+    }
+    th{
+      text-align:left;
+      color: rgba(232,238,252,.92);
+      font-weight: 800;
+      background: rgba(16,31,58,.45);
+      position: sticky;
+      top:0;
+      z-index: 1;
+    }
+    tr:last-child td{border-bottom: none;}
+    .mono{font-family: var(--mono); font-size: 12px}
+    .chip{
+      display:inline-flex;
+      align-items:center;
+      gap: 6px;
+      background: rgba(22,39,74,.6);
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .chip.good{border-color: rgba(52,211,153,.3); color: rgba(52,211,153,.95); background: rgba(52,211,153,.08)}
+    .chip.warn{border-color: rgba(251,191,36,.35); color: rgba(251,191,36,.95); background: rgba(251,191,36,.08)}
+    .chip.bad{border-color: rgba(251,113,133,.35); color: rgba(251,113,133,.95); background: rgba(251,113,133,.08)}
+    .actions{
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(16,31,58,.18);
+      flex-wrap: wrap;
+    }
+    .right{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+    .small{
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .tabs{
+      display:flex;
+      gap: 8px;
+      flex-wrap:wrap;
+    }
+    .tab{
+      padding: 8px 10px;
+      border-radius: 999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(16,31,58,.28);
+      color: var(--muted);
+      cursor:pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tab.active{
+      border-color: rgba(110,231,255,.35);
+      color: var(--text);
+      background: rgba(110,231,255,.08);
+    }
+
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .notice{
+      border:1px solid rgba(255,255,255,.10);
+      border-left: 4px solid rgba(251,191,36,.8);
+      background: rgba(251,191,36,.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      color: rgba(251,191,36,.95);
+      font-size: 12.5px;
+      line-height:1.35;
+    }
+    .notice.good{
+      border-left-color: rgba(52,211,153,.85);
+      background: rgba(52,211,153,.08);
+      color: rgba(52,211,153,.95);
+    }
+    .notice.bad{
+      border-left-color: rgba(251,113,133,.85);
+      background: rgba(251,113,133,.08);
+      color: rgba(251,113,133,.95);
+    }
+
+    .footer-note{
+      margin-top: 8px;
+      color: rgba(169,183,214,.85);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px){
+      .app{grid-template-columns: 1fr}
+      .sidebar{position:relative; top:0; height:auto}
+      header{position:relative; top:0}
+      .split{grid-template-columns: 1fr}
+      .brand{min-width: 0}
+    }
+    @media (max-width: 600px){
+      .grid{grid-template-columns: repeat(6, 1fr)}
+      .col-4{grid-column: span 6}
+      .col-5{grid-column: span 6}
+      .col-6{grid-column: span 6}
+      .col-7{grid-column: span 6}
+      .col-8{grid-column: span 6}
+      .col-12{grid-column: span 6}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1 data-i18n="appTitle">Membershop AI Importo Asistentas</h1>
+        <p class="sub" data-i18n="appSubtitle">Tiekėjų failų mappingas → kortelės → aprašymai → eksportas į importo formatą</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <div class="pill">
+        <span data-i18n="sessionLabel">Sesija:</span>
+        <span class="mono">MS-IMP-2026-03-04</span>
+      </div>
+
+      <div class="pill">
+        <span data-i18n="modeLabel">Režimas:</span>
+        <select id="modeSelect" aria-label="Mode">
+          <option value="review" data-i18n="modeReview">Peržiūra visada</option>
+          <option value="flagged" data-i18n="modeFlagged">Peržiūra tik „flag'intiems“</option>
+          <option value="auto" data-i18n="modeAuto">Automatinis</option>
+        </select>
+      </div>
+
+      <button class="btn ghost" id="langBtn" title="Language">
+        🌐 <span id="langLabel">LT</span>
+      </button>
+      <button class="btn" id="helpBtn">❓ <span data-i18n="help">Pagalba</span></button>
+      <button class="btn primary" id="exportBtn">⬇️ <span data-i18n="downloadMock">Atsisiųsti maketą</span></button>
+    </div>
+  </header>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="side-title" data-i18n="workflow">Darbo eiga</div>
+      <div class="steps" id="steps">
+        <div class="step active" data-step="0">
+          <div class="num">1</div>
+          <div class="meta">
+            <p class="name" data-i18n="s1Title">Įkelti failą</p>
+            <p class="desc" data-i18n="s1Desc">XLS/XLSX/CSV – sistema automatiškai aptinka struktūrą</p>
+            <div class="badge warn" data-i18n="s1Badge">Naujas tiekėjas</div>
+          </div>
+        </div>
+        <div class="step" data-step="1">
+          <div class="num">2</div>
+          <div class="meta">
+            <p class="name" data-i18n="s2Title">Mapping peržiūra</p>
+            <p class="desc" data-i18n="s2Desc">Stulpelių priskyrimas prie Membershop šablono su „confidence“</p>
+            <div class="badge warn" data-i18n="s2Badge">Reikia patvirtinti</div>
+          </div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="num">3</div>
+          <div class="meta">
+            <p class="name" data-i18n="s3Title">Validacija & normalizacija</p>
+            <p class="desc" data-i18n="s3Desc">Kaina, likutis, dydžiai, spalvos, vienetai, leidžiamos reikšmės</p>
+            <div class="badge warn" data-i18n="s3Badge">5 flag'ai</div>
+          </div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="num">4</div>
+          <div class="meta">
+            <p class="name" data-i18n="s4Title">Kortelių generavimas</p>
+            <p class="desc" data-i18n="s4Desc">Variantai (unpivot), nuotraukos, kainos, likučiai → XLSX/CSV/JSON</p>
+            <div class="badge good" data-i18n="s4Badge">Paruošta peržiūrai</div>
+          </div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="num">5</div>
+          <div class="meta">
+            <p class="name" data-i18n="s5Title">Aprašymų generavimas</p>
+            <p class="desc" data-i18n="s5Desc">LT (ir EN) trumpas aprašymas + SEO meta, su draudžiamų teiginių filtru</p>
+            <div class="badge warn" data-i18n="s5Badge">Laukia vykdymo</div>
+          </div>
+        </div>
+        <div class="step" data-step="5">
+          <div class="num">6</div>
+          <div class="meta">
+            <p class="name" data-i18n="s6Title">Foto analizė (pagal poreikį)</p>
+            <p class="desc" data-i18n="s6Desc">Kai trūksta tipo/kategorijos/spalvos arba konfliktas</p>
+            <div class="badge" data-i18n="s6Badge">Išimtiniais atvejais</div>
+          </div>
+        </div>
+        <div class="step" data-step="6">
+          <div class="num">7</div>
+          <div class="meta">
+            <p class="name" data-i18n="s7Title">Galutinis patvirtinimas</p>
+            <p class="desc" data-i18n="s7Desc">Peržiūra: tik flag'ai / pavyzdys / viskas. Audit trail + rollback</p>
+            <div class="badge" data-i18n="s7Badge">Prieš publikavimą</div>
+          </div>
+        </div>
+        <div class="step" data-step="7">
+          <div class="num">8</div>
+          <div class="meta">
+            <p class="name" data-i18n="s8Title">Eksportas / įkėlimas</p>
+            <p class="desc" data-i18n="s8Desc">Sugeneruotas importo failas arba įkėlimas per API/DB (vėlesnis etapas)</p>
+            <div class="badge good" data-i18n="s8Badge">XLSX atsisiuntimas</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-title" style="margin-top:16px" data-i18n="quick">Greiti indikatoriai</div>
+      <div class="box">
+        <div class="kpi">
+          <div>
+            <div class="val">60%</div>
+            <div class="hint" data-i18n="kpi1">Tikslinis laiko sutaupymas</div>
+          </div>
+          <div class="trend" data-i18n="kpiTrend">+ automatikos efektas</div>
+        </div>
+      </div>
+      <div class="box" style="margin-top:10px">
+        <div class="kpi">
+          <div>
+            <div class="val">&lt; 1/100</div>
+            <div class="hint" data-i18n="kpi2">Tikslinis klaidų lygis</div>
+          </div>
+          <div class="trend warn" data-i18n="kpiTrend2">griežti vartai</div>
+        </div>
+      </div>
+
+      <p class="footer-note" data-i18n="footerNote">
+        Pastaba: tai yra interaktyvus UI maketas (demo). Jis rodo funkcionalumą ir ekranų logiką, bet nerealizuoja tikro importo.
+      </p>
+    </aside>
+
+    <main class="content">
+
+      <!-- Step 1 -->
+      <section class="card step-panel" data-panel="0">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p1Title">1. Įkelti tiekėjo failą</h2>
+            <p data-i18n="p1Desc">Įkelkite XLS/XLSX/CSV. Sistema automatiškai aptiks headerius, eilučių skaičių, galimą „matrix“ formatą (dydžių stulpeliai) ir pasiūlys mapping’ą į Membershop šabloną.</p>
+          </div>
+          <div class="tabs" role="tablist">
+            <div class="tab active" data-tab="upload" data-i18n="tabUpload">Įkėlimas</div>
+            <div class="tab" data-tab="profile" data-i18n="tabSupplierProfile">Tiekėjo profilis</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-8">
+              <div class="drop">
+                <div class="left">
+                  <div class="ic">XLSX</div>
+                  <div>
+                    <p class="title" data-i18n="dropTitle">Nutempkite failą čia arba pasirinkite iš kompiuterio</p>
+                    <p class="sub" data-i18n="dropSub">Palaikomi formatai: XLS, XLSX, CSV. Rekomenduojama: iki 200 MB vienam failui.</p>
+                  </div>
+                </div>
+                <div class="right">
+                  <button class="btn primary" id="chooseFileBtn">📄 <span data-i18n="chooseFile">Pasirinkti failą</span></button>
+                  <button class="btn" id="useDemoBtn">✨ <span data-i18n="useDemo">Naudoti demo failą</span></button>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="autoDetect">Automatinė analizė (preview)</h3>
+                <p data-i18n="autoDetectDesc">Po įkėlimo sistema parodys, ką aptiko, ir įspės apie rizikas (pvz. unpivot, trūkstamus privalomus laukus).</p>
+                <div class="grid" style="margin-top:10px">
+                  <div class="col-4">
+                    <div class="box">
+                      <div class="kpi">
+                        <div>
+                          <div class="val" id="rowsVal">18 420</div>
+                          <div class="hint" data-i18n="rows">Eilučių</div>
+                        </div>
+                        <span class="chip warn" id="matrixChip" data-i18n="matrix">Matrix (dydžiai)</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="box">
+                      <div class="kpi">
+                        <div>
+                          <div class="val" id="colsVal">64</div>
+                          <div class="hint" data-i18n="cols">Stulpelių</div>
+                        </div>
+                        <span class="chip" data-i18n="header2rows">Headeriai 2 eil.</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div class="box">
+                      <div class="kpi">
+                        <div>
+                          <div class="val" id="issuesVal">5</div>
+                          <div class="hint" data-i18n="issues">Flag'ų</div>
+                        </div>
+                        <span class="chip bad" data-i18n="critical">2 kritiniai</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="notice bad" style="margin-top:12px" id="criticalNotice">
+                  <strong data-i18n="criticalFound">Rasta kritinių problemų:</strong>
+                  <span data-i18n="criticalExample">2 eilutėse trūksta kainos, 1 eilutėje likutis neigiamas. Eksportas bus blokuojamas, kol pataisyta.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-4">
+              <div class="box">
+                <h3 data-i18n="context">Kontekstas</h3>
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="supplier">Tiekėjas</label>
+                  <select id="supplierSelect">
+                    <option>BIG STAR</option>
+                    <option>BP</option>
+                    <option>BUSTAGRIP</option>
+                    <option>TATUUM</option>
+                    <option data-i18n="supplierOther">Kitas (naujas)</option>
+                  </select>
+                  <div class="hint" data-i18n="supplierHint">Jei tai naujas tiekėjas – po mapping patvirtinimo profilis bus išsaugotas kitam kartui.</div>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="categoryHintLabel">Numatoma kategorija (nebūtina)</label>
+                  <select>
+                    <option data-i18n="catAuto">Automatiškai nustatyti</option>
+                    <option>Drabužiai</option>
+                    <option>Avalynė</option>
+                    <option>Kosmetika</option>
+                    <option>Namai</option>
+                    <option data-i18n="catMixed">Mišri (bus skaidoma)</option>
+                  </select>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="languageOut">Reikalinga kalba</label>
+                  <select id="contentLang">
+                    <option value="lt">LT</option>
+                    <option value="en">EN</option>
+                    <option value="both" data-i18n="both">LT + EN</option>
+                  </select>
+                  <div class="hint" data-i18n="languageOutHint">Aprašymai gali būti generuojami LT ir (pasirinktinai) EN. UI galima perjungti LT/EN.</div>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="saveProfile">Išsaugoti tiekėjo profilį</label>
+                  <select>
+                    <option data-i18n="saveYes">Taip (rekomenduojama)</option>
+                    <option data-i18n="saveNo">Ne</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="security">Sauga ir auditas</h3>
+                <p data-i18n="securityDesc">Kiekvienas veiksmas (įkėlimas, mapping patvirtinimas, eksportas) įrašomas į audit log’ą. MVP: failas atsisiunčiamas kaip XLSX.</p>
+                <div class="row" style="margin-top:10px">
+                  <span class="chip good" data-i18n="auditOn">Auditas: įjungtas</span>
+                  <span class="chip" data-i18n="piiNo">PII: nėra</span>
+                  <span class="chip" data-i18n="outputXlsx">Output: XLSX</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="small" data-i18n="navHint1">Patarimas: pirmą kartą su nauju tiekėju rinkitės „Peržiūra visada“.</div>
+          <div class="right">
+            <button class="btn primary" data-next="1">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 2 -->
+      <section class="card step-panel" data-panel="1" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p2Title">2. Mapping peržiūra ir patvirtinimas</h2>
+            <p data-i18n="p2Desc">Sistema pasiūlo stulpelių priskyrimą prie Membershop šablono (kanoninės schemos). Vartotojas gali pataisyti, patvirtinti ir išsaugoti kaip tiekėjo profilį.</p>
+          </div>
+          <div class="row">
+            <span class="chip" data-i18n="confidenceLegend">Confidence: </span>
+            <span class="chip good" data-i18n="confHigh">aukštas</span>
+            <span class="chip warn" data-i18n="confMed">vidutinis</span>
+            <span class="chip bad" data-i18n="confLow">žemas</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="split">
+            <div class="box">
+              <h3 data-i18n="mappingTableTitle">Mapping lentelė</h3>
+              <p data-i18n="mappingTableDesc">Kairėje – tiekėjo stulpelis, dešinėje – Membershop laukas. Matysite pavyzdines reikšmes ir įspėjimus.</p>
+              <div style="height: 340px; overflow:auto; margin-top:10px">
+                <table>
+                  <thead>
+                    <tr>
+                      <th data-i18n="thSource">Tiekėjo stulpelis</th>
+                      <th data-i18n="thSample">Pavyzdys</th>
+                      <th data-i18n="thTarget">Membershop laukas</th>
+                      <th data-i18n="thConf">Confidence</th>
+                      <th data-i18n="thStatus">Statusas</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">EAN</td>
+                      <td class="mono">5901234567890</td>
+                      <td>
+                        <select>
+                          <option>EAN</option>
+                          <option>Prekės kodas / SKU</option>
+                          <option>Pavadinimas</option>
+                        </select>
+                      </td>
+                      <td><span class="chip good" data-i18n="conf98">98%</span></td>
+                      <td><span class="chip good" data-i18n="ok">OK</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">MODEL</td>
+                      <td class="mono">BS-JEANS-123</td>
+                      <td>
+                        <select>
+                          <option>Prekės kodas / SKU</option>
+                          <option>EAN</option>
+                          <option>Modelis</option>
+                        </select>
+                      </td>
+                      <td><span class="chip good">94%</span></td>
+                      <td><span class="chip good" data-i18n="ok">OK</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">COLOR</td>
+                      <td>Mėlyna / Blue</td>
+                      <td>
+                        <select>
+                          <option>Spalva</option>
+                          <option>Pavadinimas</option>
+                          <option>Kategorija</option>
+                        </select>
+                      </td>
+                      <td><span class="chip warn">77%</span></td>
+                      <td><span class="chip warn" data-i18n="needsNorm">Reikia normalizuoti</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">SIZE_40..46</td>
+                      <td class="mono">40=2, 41=0, 42=3…</td>
+                      <td>
+                        <select>
+                          <option>Dydis (variantai)</option>
+                          <option>Likutis</option>
+                        </select>
+                      </td>
+                      <td><span class="chip warn">72%</span></td>
+                      <td><span class="chip warn" data-i18n="needsUnpivot">Reikia unpivot</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">QTY</td>
+                      <td class="mono">-1</td>
+                      <td>
+                        <select>
+                          <option>Likutis</option>
+                          <option>Pastabos</option>
+                        </select>
+                      </td>
+                      <td><span class="chip good">90%</span></td>
+                      <td><span class="chip bad" data-i18n="criticalBlock">Kritinė: neigiamas</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">PRICE</td>
+                      <td class="mono">—</td>
+                      <td>
+                        <select>
+                          <option>Kaina</option>
+                          <option>Kaina (senoji)</option>
+                        </select>
+                      </td>
+                      <td><span class="chip warn">68%</span></td>
+                      <td><span class="chip bad" data-i18n="missing">Trūksta reikšmių</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">PHOTO_1..4</td>
+                      <td class="mono">https://…/img1.jpg</td>
+                      <td>
+                        <select>
+                          <option>Nuotraukos</option>
+                          <option>URL</option>
+                        </select>
+                      </td>
+                      <td><span class="chip good">92%</span></td>
+                      <td><span class="chip warn" data-i18n="dedup">Dedup pagal URL</span></td>
+                    </tr>
+                    <tr>
+                      <td class="mono">SUPPLIER_DESC</td>
+                      <td data-i18n="supplierDescEx">„Best quality, bestseller…“</td>
+                      <td>
+                        <select>
+                          <option>Tiekėjo aprašymas</option>
+                          <option>Ilgas aprašymas</option>
+                          <option>Ignoruoti</option>
+                        </select>
+                      </td>
+                      <td><span class="chip warn">70%</span></td>
+                      <td><span class="chip warn" data-i18n="needsFilter">Reikia claim filtro</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="box">
+              <h3 data-i18n="mappingRulesTitle">Taisyklės ir pasirinkimai</h3>
+              <p data-i18n="mappingRulesDesc">Čia nustatote kritinius laukus, konfliktų prioritetą ir ar leisti AI spėti. Tai tiesiogiai veikia patikimumą.</p>
+
+              <div class="grid" style="margin-top:10px">
+                <div class="col-6">
+                  <div class="field">
+                    <label data-i18n="idRule">Unikalus variantas (SKU) taisyklė</label>
+                    <select>
+                      <option data-i18n="idRule1">EAN</option>
+                      <option data-i18n="idRule2">Prekės kodas + dydis + spalva</option>
+                      <option data-i18n="idRule3">Prekės kodas + dydis</option>
+                    </select>
+                    <div class="hint" data-i18n="idRuleHint">Rekomenduojama suderinti su IT/importo schema, kad nebūtų dublikatų.</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="field">
+                    <label data-i18n="conflictRule">Konfliktų prioritetas</label>
+                    <select>
+                      <option data-i18n="conflictExcel">Excel yra tiesa</option>
+                      <option data-i18n="conflictUrl">URL yra tiesa</option>
+                      <option data-i18n="conflictHybrid">Excel > URL > Foto</option>
+                    </select>
+                    <div class="hint" data-i18n="conflictHint">Pagal atsakymus: Excel yra tiesa (MVP).</div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="notice" style="margin-top:6px">
+                    <strong data-i18n="qualityGate">Kokybės vartai (kritiniai):</strong>
+                    <span data-i18n="qualityGateDesc">neteisinga kaina arba likutis blokuoja eksportą. Kiti neatitikimai – „flag“ peržiūrai.</span>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="field">
+                    <label data-i18n="saveSupplierProfile">Išsaugoti mapping’ą kaip tiekėjo profilį</label>
+                    <select>
+                      <option data-i18n="yes">Taip</option>
+                      <option data-i18n="no">Ne</option>
+                    </select>
+                    <div class="hint" data-i18n="profileHint">Tai leidžia 2-ą kartą automatiškai map’inti 90–99% tikslumu.</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="field">
+                    <label data-i18n="unknownCols">Neatpažinti stulpeliai</label>
+                    <select>
+                      <option data-i18n="unknownAi">Bandyt per AI spėti ir pažymėti „needs review“</option>
+                      <option data-i18n="unknownIgnore">Ignoruoti</option>
+                      <option data-i18n="unknownAsk">Privalomai priskirti ranka</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:12px">
+                <button class="btn" id="simulateMappingFix">🛠️ <span data-i18n="applyFixes">Pritaikyti pataisymus (demo)</span></button>
+                <span class="chip warn" id="mappingStatus" data-i18n="mappingPending">Statusas: laukia patvirtinimo</span>
+              </div>
+
+              <div class="row" style="margin-top:12px">
+                <button class="btn primary" id="approveMappingBtn">✅ <span data-i18n="approveMapping">Patvirtinti mapping’ą</span></button>
+                <button class="btn ghost">💾 <span data-i18n="saveProfileBtn">Išsaugoti profilį</span></button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="0">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="2">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 3 -->
+      <section class="card step-panel" data-panel="2" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p3Title">3. Validacija ir normalizacija</h2>
+            <p data-i18n="p3Desc">Sistema patikrina privalomus laukus, formatus ir leidžiamas reikšmes. Kritinės klaidos (kaina, likutis) blokuoja eksportą, kiti neatitikimai – „flag“ peržiūrai.</p>
+          </div>
+          <div class="row">
+            <span class="chip bad" id="blockChip" data-i18n="blocked">Eksportas: užblokuotas</span>
+            <span class="chip warn" data-i18n="flags">Flag'ai: 5</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-7">
+              <div class="box">
+                <h3 data-i18n="flagsList">Flag'ų sąrašas</h3>
+                <p data-i18n="flagsDesc">Matote tik problematiškus įrašus. Galite pataisyti reikšmes, pritaikyti normalizaciją, arba pažymėti „ignore“ (jei leidžiama).</p>
+                <div style="height: 320px; overflow:auto; margin-top:10px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="thType">Tipas</th>
+                        <th data-i18n="thWhere">Kur</th>
+                        <th data-i18n="thProblem">Problema</th>
+                        <th data-i18n="thSuggested">Siūlomas sprendimas</th>
+                        <th data-i18n="thAction">Veiksmas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><span class="chip bad" data-i18n="critical">Kritinė</span></td>
+                        <td class="mono">Row 218</td>
+                        <td data-i18n="missingPrice">Trūksta kainos</td>
+                        <td data-i18n="useAltPrice">Naudoti „RETAIL_PRICE“ jei yra</td>
+                        <td>
+                          <button class="btn" style="padding:6px 8px">✅ <span data-i18n="apply">Pritaikyti</span></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="chip bad" data-i18n="critical">Kritinė</span></td>
+                        <td class="mono">Row 512</td>
+                        <td data-i18n="negQty">Likutis neigiamas (-1)</td>
+                        <td data-i18n="setZero">Nustatyti į 0 ir pažymėti OOS</td>
+                        <td>
+                          <button class="btn" style="padding:6px 8px">✅ <span data-i18n="apply">Pritaikyti</span></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="chip warn" data-i18n="warning">Įspėjimas</span></td>
+                        <td class="mono">COLOR</td>
+                        <td data-i18n="notAllowedColor">Spalva „Blue“ nėra leidžiamų reikšmių sąraše</td>
+                        <td data-i18n="mapToBlue">Map’inti į „Mėlyna“ (sinonimas)</td>
+                        <td>
+                          <button class="btn" style="padding:6px 8px">🧩 <span data-i18n="normalize">Normalizuoti</span></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="chip warn" data-i18n="warning">Įspėjimas</span></td>
+                        <td class="mono">SIZE</td>
+                        <td data-i18n="sizeFormat">Dydžio formatas „W30/L32“</td>
+                        <td data-i18n="splitSize">Skaidyti į WAIST=30, LENGTH=32</td>
+                        <td>
+                          <button class="btn" style="padding:6px 8px">🛠️ <span data-i18n="transform">Transformuoti</span></button>
+                        </td>
+                      </tr>
+                      <tr>
+                        <td><span class="chip warn" data-i18n="warning">Įspėjimas</span></td>
+                        <td class="mono">PHOTO</td>
+                        <td data-i18n="dupPhotos">Dublikuotos nuotraukos (URL kartojasi)</td>
+                        <td data-i18n="dedupHint">Pašalinti dublikatus</td>
+                        <td>
+                          <button class="btn" style="padding:6px 8px">🧹 <span data-i18n="dedupBtn">Dedup</span></button>
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="row" style="margin-top:10px">
+                  <button class="btn" id="applyAllFixes">⚡ <span data-i18n="applyAll">Pritaikyti visus siūlomus sprendimus</span></button>
+                  <span class="chip bad" id="stillBlocked" data-i18n="stillBlocked">Dar yra 2 kritinės klaidos</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-5">
+              <div class="box">
+                <h3 data-i18n="rulesPanel">Validacijos taisyklės (konfigūruojama)</h3>
+                <p data-i18n="rulesPanelDesc">Taisyklės gali skirtis pagal kategoriją. MVP – bendros kritinės taisyklės kainai ir likučiui.</p>
+
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="priceRules">Kainos taisyklės</label>
+                  <div class="row">
+                    <span class="chip bad" data-i18n="priceNotEmpty">Negali būti tuščia</span>
+                    <span class="chip bad" data-i18n="priceNotNegative">Negali būti neigiama</span>
+                    <span class="chip warn" data-i18n="price2dec">2 skaičiai po kablelio</span>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="qtyRules">Likučio taisyklės</label>
+                  <div class="row">
+                    <span class="chip bad" data-i18n="qtyNotNegative">Negali būti neigiamas</span>
+                    <span class="chip warn" data-i18n="qtyInteger">Turi būti sveikas</span>
+                    <span class="chip" data-i18n="qtyZeroOk">0 leidžiama (OOS)</span>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="allowedValues">Leidžiamos reikšmės</label>
+                  <select>
+                    <option data-i18n="allowedStrict">Griežtai: tik iš sąrašo (spalvos/medžiagos)</option>
+                    <option data-i18n="allowedSuggest">Iš sąrašo + siūlyti naujas patvirtinimui</option>
+                    <option data-i18n="allowedLoose">Laisvai (nerekomenduojama)</option>
+                  </select>
+                  <div class="hint" data-i18n="allowedHint">Pagal atsakymus: griežtai (būtina).</div>
+                </div>
+
+                <div class="notice good" style="margin-top:12px">
+                  <strong data-i18n="fastWin">Greitas laimėjimas:</strong>
+                  <span data-i18n="fastWinDesc">sinonimų žodynas (spalvos, medžiagos, lytis) sumažina klaidas ir rankinį darbą.</span>
+                </div>
+
+                <div class="row" style="margin-top:12px">
+                  <button class="btn primary" id="recheckBtn">🔁 <span data-i18n="recheck">Perpatikrinti</span></button>
+                  <span class="chip bad" id="recheckStatus" data-i18n="blocked">Eksportas: užblokuotas</span>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="previewChanges">Pakeitimų peržiūra</h3>
+                <p data-i18n="previewChangesDesc">Prieš taikant masiškai, galima pamatyti pavyzdį „prieš/po“.</p>
+                <div class="split" style="margin-top:10px">
+                  <div class="box">
+                    <h3 data-i18n="before">Prieš</h3>
+                    <p class="mono">COLOR: Blue<br/>QTY: -1<br/>PRICE: —</p>
+                  </div>
+                  <div class="box">
+                    <h3 data-i18n="after">Po</h3>
+                    <p class="mono">COLOR: Mėlyna<br/>QTY: 0<br/>PRICE: 49.99</p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="1">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="3">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="card step-panel" data-panel="3" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p4Title">4. Prekės kortelių generavimas (importo failas)</h2>
+            <p data-i18n="p4Desc">Sugeneruojamas Membershop importo failas (MVP: XLSX). Sistema sukuria variantus, sutvarko nuotraukas, pritaiko taisykles ir paruošia peržiūrai.</p>
+          </div>
+          <div class="row">
+            <span class="chip good" id="readyChip" data-i18n="ready">Paruošta</span>
+            <span class="chip" data-i18n="outFormat">Formatas: XLSX</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-7">
+              <div class="box">
+                <h3 data-i18n="outputPreview">Rezultato peržiūra (pavyzdys)</h3>
+                <p data-i18n="outputPreviewDesc">Rodoma 10 eilučių iš sugeneruoto failo. Galima filtruoti flag’intus, arba peržiūrėti atsitiktinį pavyzdį.</p>
+
+                <div class="row" style="margin-top:10px">
+                  <span class="chip" data-i18n="view">Peržiūra:</span>
+                  <select id="reviewSelect" style="max-width:260px">
+                    <option data-i18n="reviewFlagged">Tik flag'inti</option>
+                    <option data-i18n="reviewSample">Atsitiktinis pavyzdys (20–50)</option>
+                    <option data-i18n="reviewAll">Visas failas</option>
+                  </select>
+                  <span class="chip good" data-i18n="noCritical">Kritinių: 0</span>
+                </div>
+
+                <div style="height: 300px; overflow:auto; margin-top:10px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="tSku">SKU</th>
+                        <th data-i18n="tEan">EAN</th>
+                        <th data-i18n="tName">Pavadinimas</th>
+                        <th data-i18n="tSize">Dydis</th>
+                        <th data-i18n="tColor">Spalva</th>
+                        <th data-i18n="tQty">Likutis</th>
+                        <th data-i18n="tPrice">Kaina</th>
+                        <th data-i18n="tPhotos">Foto</th>
+                        <th data-i18n="tStatus">Statusas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono">BS-JEANS-123-30/32</td>
+                        <td class="mono">5901234567890</td>
+                        <td data-i18n="exName">Džinsai vyrams, tiesaus kirpimo</td>
+                        <td class="mono">W30/L32</td>
+                        <td>Mėlyna</td>
+                        <td class="mono">3</td>
+                        <td class="mono">49.99</td>
+                        <td><span class="chip">4</span></td>
+                        <td><span class="chip good" data-i18n="ok">OK</span></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">BS-JEANS-123-31/32</td>
+                        <td class="mono">5901234567891</td>
+                        <td data-i18n="exName">Džinsai vyrams, tiesaus kirpimo</td>
+                        <td class="mono">W31/L32</td>
+                        <td>Mėlyna</td>
+                        <td class="mono">0</td>
+                        <td class="mono">49.99</td>
+                        <td><span class="chip">4</span></td>
+                        <td><span class="chip warn" data-i18n="oos">OOS</span></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">BS-JEANS-123-32/32</td>
+                        <td class="mono">5901234567892</td>
+                        <td data-i18n="exName">Džinsai vyrams, tiesaus kirpimo</td>
+                        <td class="mono">W32/L32</td>
+                        <td>Mėlyna</td>
+                        <td class="mono">2</td>
+                        <td class="mono">49.99</td>
+                        <td><span class="chip">4</span></td>
+                        <td><span class="chip good" data-i18n="ok">OK</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="row" style="margin-top:10px">
+                  <button class="btn" id="downloadXlsxBtn">⬇️ <span data-i18n="downloadXlsx">Atsisiųsti XLSX</span></button>
+                  <button class="btn ghost">🧾 <span data-i18n="viewDiff">Peržiūrėti pakeitimus (diff)</span></button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-5">
+              <div class="box">
+                <h3 data-i18n="exportSettings">Eksporto nustatymai</h3>
+                <p data-i18n="exportSettingsDesc">MVP: atsisiunčiamas XLSX. Vėliau: eksportas į CSV/JSON, įkėlimas per API ar DB staging.</p>
+
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="format">Formatas</label>
+                  <select>
+                    <option>XLSX (MVP)</option>
+                    <option>CSV</option>
+                    <option>JSON</option>
+                  </select>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="fileName">Failo pavadinimas</label>
+                  <input type="text" value="membershop_import_BIGSTAR_2026-03-04.xlsx"/>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="audit">Auditas</label>
+                  <select>
+                    <option data-i18n="auditRequired">Privalomas (įjungta)</option>
+                    <option data-i18n="auditOff">Išjungta</option>
+                  </select>
+                  <div class="hint" data-i18n="auditHint">Audit’e saugoma: kas įkėlė, kas patvirtino, kokios taisyklės taikytos, kada eksportuota.</div>
+                </div>
+
+                <div class="notice good" style="margin-top:12px">
+                  <strong data-i18n="supplierProfiles">Tiekėjų profiliai:</strong>
+                  <span data-i18n="supplierProfilesDesc">kiekvienam tiekėjui išsaugomas mapping + transformacijos (pvz. unpivot), todėl vėliau rankinio darbo beveik nelieka.</span>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="approveBlock">Patvirtinimas</h3>
+                <p data-i18n="approveBlockDesc">Prieš pereinant į aprašymų generavimą, vartotojas patvirtina, kad kortelės teisingos.</p>
+                <div class="row" style="margin-top:10px">
+                  <button class="btn primary" id="approveCardsBtn">✅ <span data-i18n="approveCards">Patvirtinti korteles</span></button>
+                  <span class="chip warn" id="cardsApproval" data-i18n="pending">Laukia</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="2">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="4">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 5 -->
+      <section class="card step-panel" data-panel="4" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p5Title">5. Aprašymų generavimas (LT / EN)</h2>
+            <p data-i18n="p5Desc">Generuojami trumpi aprašymai (1–2 sakiniai) ir SEO meta laukų variantai. Taikomas draudžiamų teiginių filtras (pvz., „perkamiausias“, „geriausios kokybės“, superliatyvai su „-iausias“, „veganiškas“ ir pan.).</p>
+          </div>
+          <div class="row">
+            <span class="chip" data-i18n="langOut">Išvedimo kalba:</span>
+            <span class="chip good" id="outLangChip">LT</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-7">
+              <div class="box">
+                <h3 data-i18n="genSettings">Generavimo nustatymai</h3>
+                <div class="grid" style="margin-top:10px">
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="tone">Tonas</label>
+                      <select>
+                        <option data-i18n="toneNeutral">Neutralus (rekomenduojama)</option>
+                        <option data-i18n="tonePremium">Premium</option>
+                        <option data-i18n="toneFriendly">Draugiškas</option>
+                        <option data-i18n="toneTechnical">Techninis</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="sourceText">Šaltiniai</label>
+                      <select>
+                        <option data-i18n="srcFactsOnly">Tik patvirtinti atributai (fact-only)</option>
+                        <option data-i18n="srcFactsPlusSupplier">Atributai + perrašyti tiekėjo aprašymą</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="seoLimits">SEO limitai</label>
+                      <select>
+                        <option data-i18n="seoDefault">Default (Title ~60, Description ~155)</option>
+                        <option data-i18n="seoCustom">Custom</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="uniqueness">Unikalumo kontrolė</label>
+                      <select>
+                        <option data-i18n="uniqHigh">Aukšta (vengti dubliavimo)</option>
+                        <option data-i18n="uniqMed">Vidutinė</option>
+                        <option data-i18n="uniqLow">Žema</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <div class="notice" style="margin-top:6px">
+                      <strong data-i18n="claimsFilter">Claims filtras:</strong>
+                      <span data-i18n="claimsFilterDesc">automatiškai pašalina arba perrašo draudžiamus teiginius ir pažymi log’e.</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="margin-top:12px">
+                  <button class="btn primary" id="runGenBtn">✨ <span data-i18n="runGen">Generuoti aprašymus</span></button>
+                  <button class="btn" id="previewGenBtn">👀 <span data-i18n="preview">Peržiūrėti pavyzdį</span></button>
+                  <span class="chip warn" id="genStatus" data-i18n="notRun">Nevykdyta</span>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="genPreview">Generavimo pavyzdys (1 prekė)</h3>
+                <div class="grid" style="margin-top:10px">
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="shortDesc">Trumpas aprašymas</label>
+                      <textarea id="shortDescTA" placeholder="Čia bus sugeneruotas trumpas aprašymas…"></textarea>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="field">
+                      <label data-i18n="seoMeta">SEO meta</label>
+                      <textarea id="seoTA" placeholder="SEO title / description…"></textarea>
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="notice good" id="filterNotice" style="display:none">
+                      <strong data-i18n="filterApplied">Filtras pritaikytas:</strong>
+                      <span data-i18n="filterAppliedDesc">aptiktas draudžiamas teiginys („perkamiausias“) – perrašyta į neutralų apibūdinimą.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="col-5">
+              <div class="box">
+                <h3 data-i18n="reviewGen">Peržiūra ir patvirtinimas</h3>
+                <p data-i18n="reviewGenDesc">Galite peržiūrėti tik flag’intus, atsitiktinį pavyzdį arba viską. Po patvirtinimo aprašymai įtraukiami į eksportą.</p>
+
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="reviewMode">Peržiūros režimas</label>
+                  <select>
+                    <option data-i18n="reviewFlagged">Tik flag'inti</option>
+                    <option data-i18n="reviewSample">Atsitiktinis pavyzdys (20–50)</option>
+                    <option data-i18n="reviewAll">Visas failas</option>
+                  </select>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="photoAssist">Foto analizė (pagal poreikį)</label>
+                  <select>
+                    <option data-i18n="photoOnDemand">Įjungti tik trūkstamiems laukams</option>
+                    <option data-i18n="photoOff">Išjungti</option>
+                  </select>
+                  <div class="hint" data-i18n="photoHint">Rekomenduojama: naudoti tik tada, kai trūksta tipo/kategorijos/spalvos arba konfliktas.</div>
+                </div>
+
+                <div class="row" style="margin-top:12px">
+                  <button class="btn primary" id="approveTextBtn">✅ <span data-i18n="approveTexts">Patvirtinti aprašymus</span></button>
+                  <span class="chip warn" id="textsApproval" data-i18n="pending">Laukia</span>
+                </div>
+
+                <div class="box" style="margin-top:12px">
+                  <h3 data-i18n="policy">Turinio politika (pavyzdys)</h3>
+                  <div class="row" style="margin-top:10px">
+                    <span class="chip bad" data-i18n="banVegan">„veganiškas“</span>
+                    <span class="chip bad" data-i18n="banBest">„geriausios kokybės“</span>
+                    <span class="chip bad" data-i18n="banBestseller">„perkamiausias“</span>
+                    <span class="chip bad" data-i18n="banSuperl">„-iausias“</span>
+                  </div>
+                  <p class="hint" data-i18n="policyHint">Draudžiamų teiginių sąrašas gali būti administruojamas (per UI ar konfigūraciją) ir taikomas automatiškai.</p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="3">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="6">➡️ <span data-i18n="nextToFinal">Į galutinį patvirtinimą</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 6 (Photo) -->
+      <section class="card step-panel" data-panel="5" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p6Title">6. Foto analizė (pagal poreikį)</h2>
+            <p data-i18n="p6Desc">Naudojama tik tada, kai trūksta informacijos (pvz. produkto tipas, spalva) arba reikia patikrinti ar nuotraukos atitinka pavadinimą. Tai sumažina rankinį darbą, bet naudojama selektyviai dėl kaštų ir greičio.</p>
+          </div>
+          <div class="row">
+            <span class="chip warn" data-i18n="onDemand">On-demand</span>
+            <span class="chip" data-i18n="images">Nuotraukos: 4</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-8">
+              <div class="box">
+                <h3 data-i18n="photoQueue">Eilė foto analizei (pavyzdys)</h3>
+                <p data-i18n="photoQueueDesc">Sistema analizuoja tik tas prekes, kurioms trūksta laukų arba yra konfliktas. Rezultatai pateikiami su confidence ir siūlomais atributais.</p>
+                <div style="height: 320px; overflow:auto; margin-top:10px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="thSku">SKU</th>
+                        <th data-i18n="thReason">Priežastis</th>
+                        <th data-i18n="thSuggestion">Siūlomi atributai</th>
+                        <th data-i18n="thConf">Confidence</th>
+                        <th data-i18n="thAction">Veiksmas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono">BS-JEANS-123-30/32</td>
+                        <td data-i18n="needColor">Trūksta spalvos</td>
+                        <td>Spalva: Mėlyna</td>
+                        <td><span class="chip good">91%</span></td>
+                        <td><button class="btn" style="padding:6px 8px">✅ <span data-i18n="apply">Pritaikyti</span></button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">BP-SHOE-880-41</td>
+                        <td data-i18n="needType">Neaiškus tipas (batai vs šlepetės)</td>
+                        <td>Tipas: Aulinukai</td>
+                        <td><span class="chip warn">74%</span></td>
+                        <td><button class="btn" style="padding:6px 8px">👀 <span data-i18n="review">Peržiūrėti</span></button></td>
+                      </tr>
+                      <tr>
+                        <td class="mono">BUSTA-TRAIL-55-42</td>
+                        <td data-i18n="mismatch">Galimas neatitikimas (foto vs pavadinimas)</td>
+                        <td data-i18n="mismatchHint">Rekomenduojama: flag peržiūrai</td>
+                        <td><span class="chip bad">52%</span></td>
+                        <td><button class="btn" style="padding:6px 8px">🚩 <span data-i18n="flag">Flag</span></button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="row" style="margin-top:10px">
+                  <button class="btn primary">🧠 <span data-i18n="runVision">Vykdyti foto analizę</span></button>
+                  <button class="btn">⚙️ <span data-i18n="visionSettings">Nustatymai</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="box">
+                <h3 data-i18n="visionControls">Kontrolė</h3>
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="whenUse">Kada naudoti</label>
+                  <select>
+                    <option data-i18n="whenMissing">Kai trūksta tipo/kategorijos/spalvos</option>
+                    <option data-i18n="whenConflict">Kai konfliktas tarp šaltinių</option>
+                    <option data-i18n="whenAlways">Visada (nerekomenduojama)</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="confidenceThreshold">Confidence slenkstis auto pritaikymui</label>
+                  <input type="number" value="85"/>
+                  <div class="hint" data-i18n="confidenceThresholdHint">Žemiau slenksčio – privaloma peržiūra.</div>
+                </div>
+                <div class="notice" style="margin-top:12px">
+                  <strong data-i18n="tip">Patarimas:</strong>
+                  <span data-i18n="tipDesc">Foto analizę naudokite selektyviai, kad netrukdytų 100k eilučių/mėn. masteliui.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="4">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="6">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 7 -->
+      <section class="card step-panel" data-panel="6" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p7Title">7. Galutinis patvirtinimas ir auditas</h2>
+            <p data-i18n="p7Desc">Prieš eksportą: peržiūros režimas, audit trail, galimybė rollback. Vartotojas patvirtina, kad kortelės ir aprašymai paruošti publikavimui.</p>
+          </div>
+          <div class="row">
+            <span class="chip good" id="allApprovedChip" data-i18n="readyToExport">Paruošta eksportui</span>
+            <span class="chip" data-i18n="auditTrail">Audit trail</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-7">
+              <div class="box">
+                <h3 data-i18n="finalChecklist">Checklist (privaloma)</h3>
+                <div class="grid" style="margin-top:10px">
+                  <div class="col-12">
+                    <div class="notice good">
+                      <strong data-i18n="noCritical2">Kritinių klaidų nėra.</strong>
+                      <span data-i18n="noCriticalDesc">Kaina ir likutis validuoti. Likę neatitikimai – sutvarkyti arba pažymėti peržiūrai.</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="box">
+                      <h3 data-i18n="cardsOk">Kortelės</h3>
+                      <p class="small"><span class="chip good" id="cardsOkChip">✅</span> <span data-i18n="cardsApproved">Patvirtinta</span></p>
+                      <p class="hint" data-i18n="cardsOkHint">Variantai sugeneruoti, nuotraukos sutvarkytos, importo schema atitinka.</p>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="box">
+                      <h3 data-i18n="textsOk">Aprašymai</h3>
+                      <p class="small"><span class="chip good" id="textsOkChip">✅</span> <span data-i18n="textsApproved">Patvirtinta</span></p>
+                      <p class="hint" data-i18n="textsOkHint">Pritaikytas claims filtras, SEO meta sugeneruota, dubliavimas kontroliuojamas.</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row" style="margin-top:10px">
+                  <button class="btn ghost">🧾 <span data-i18n="viewAudit">Peržiūrėti audit log</span></button>
+                  <button class="btn danger">↩️ <span data-i18n="rollback">Rollback</span></button>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="auditPreview">Audit log (pavyzdys)</h3>
+                <div style="height: 220px; overflow:auto; margin-top:10px">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th data-i18n="thTime">Laikas</th>
+                        <th data-i18n="thEvent">Įvykis</th>
+                        <th data-i18n="thWho">Kas</th>
+                        <th data-i18n="thDetails">Detalės</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="mono">2026-03-04 15:58</td>
+                        <td data-i18n="evUpload">Įkeltas failas</td>
+                        <td>Silvija</td>
+                        <td class="mono">BIG_STAR_2026W10.xlsx</td>
+                      </tr>
+                      <tr>
+                        <td class="mono">2026-03-04 16:02</td>
+                        <td data-i18n="evMapping">Patvirtintas mapping</td>
+                        <td>Silvija</td>
+                        <td class="mono">Profile saved: BIG STAR v3</td>
+                      </tr>
+                      <tr>
+                        <td class="mono">2026-03-04 16:06</td>
+                        <td data-i18n="evFix">Pritaikytos validacijos pataisos</td>
+                        <td>Sistema</td>
+                        <td class="mono">Fixes: price fill, qty clamp</td>
+                      </tr>
+                      <tr>
+                        <td class="mono">2026-03-04 16:10</td>
+                        <td data-i18n="evGenCards">Sugeneruotos kortelės</td>
+                        <td>Sistema</td>
+                        <td class="mono">Output: XLSX (18,420 rows)</td>
+                      </tr>
+                      <tr>
+                        <td class="mono">2026-03-04 16:12</td>
+                        <td data-i18n="evGenText">Sugeneruoti aprašymai</td>
+                        <td>Sistema</td>
+                        <td class="mono">LT + SEO meta</td>
+                      </tr>
+                      <tr>
+                        <td class="mono">2026-03-04 16:14</td>
+                        <td data-i18n="evApprove">Patvirtinta eksportui</td>
+                        <td>Silvija</td>
+                        <td class="mono">Review mode: flagged</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-5">
+              <div class="box">
+                <h3 data-i18n="finalOptions">Eksporto parinktys</h3>
+                <div class="field" style="margin-top:10px">
+                  <label data-i18n="exportMode">Eksporto būdas</label>
+                  <select>
+                    <option data-i18n="downloadOnly">Atsisiųsti failą (MVP)</option>
+                    <option data-i18n="uploadDrive">Įkelti į Drive/S3 (vėliau)</option>
+                    <option data-i18n="apiPush">Įkelti per API (vėliau)</option>
+                    <option data-i18n="dbStage">Į DB staging (vėliau)</option>
+                  </select>
+                </div>
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="approveRole">Kas tvirtina eksportą</label>
+                  <select>
+                    <option data-i18n="roleTeam">Prekių komanda</option>
+                    <option data-i18n="roleLead">Atsakingas asmuo / vadovas</option>
+                    <option data-i18n="roleRbac">Pagal roles (RBAC)</option>
+                  </select>
+                </div>
+
+                <div class="notice" style="margin-top:12px">
+                  <strong data-i18n="autoModeNote">Automatinis režimas:</strong>
+                  <span data-i18n="autoModeNoteDesc">galimas tik su patvirtintu tiekėjo profiliu ir aukštu confidence; kritinės taisyklės vis tiek blokuos eksportą.</span>
+                </div>
+
+                <div class="row" style="margin-top:12px">
+                  <button class="btn primary" data-next="7">🚀 <span data-i18n="goExport">Eiti į eksportą</span></button>
+                </div>
+              </div>
+
+              <div class="box" style="margin-top:12px">
+                <h3 data-i18n="roadmap">Roadmap (po MVP)</h3>
+                <p class="hint" data-i18n="roadmapDesc">Sprendimai, kurie dažnai prašomi po pirmo MVP sėkmės.</p>
+                <div class="row">
+                  <span class="chip" data-i18n="rm1">API integracija</span>
+                  <span class="chip" data-i18n="rm2">DB staging + approval</span>
+                  <span class="chip" data-i18n="rm3">Daugkalbiai aprašymai</span>
+                  <span class="chip" data-i18n="rm4">Išplėstinis PIM/DAM</span>
+                  <span class="chip" data-i18n="rm5">Kainodaros taisyklės</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="4">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-next="7">➡️ <span data-i18n="next">Tęsti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step 8 -->
+      <section class="card step-panel" data-panel="7" style="display:none">
+        <div class="head">
+          <div>
+            <h2 data-i18n="p8Title">8. Eksportas / įkėlimas į sistemą</h2>
+            <p data-i18n="p8Desc">MVP: sugeneruotas importo failas atsisiunčiamas. Vėliau galima pridėti automatinį įkėlimą į DB arba per API. Visada išlaikomas auditas ir atsekamumas.</p>
+          </div>
+          <div class="row">
+            <span class="chip good" data-i18n="exportReady">Failas paruoštas</span>
+            <span class="chip" data-i18n="formatXlsx">XLSX</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="grid">
+            <div class="col-6">
+              <div class="box">
+                <h3 data-i18n="download">Atsisiųsti</h3>
+                <p data-i18n="downloadDesc">Atsisiųskite failą ir įkelkite į Membershop importo procesą. Audit log’e užfiksuojama, kas ir kada eksportavo.</p>
+                <div class="row" style="margin-top:10px">
+                  <button class="btn primary">⬇️ <span data-i18n="downloadXlsx">Atsisiųsti XLSX</span></button>
+                  <button class="btn">🧾 <span data-i18n="downloadAudit">Atsisiųsti audit CSV</span></button>
+                </div>
+
+                <div class="notice good" style="margin-top:12px">
+                  <strong data-i18n="success">Sėkmė:</strong>
+                  <span data-i18n="successDesc">kortelės ir aprašymai sugeneruoti, patvirtinti ir paruošti įkėlimui. Tikslas – maksimaliai sumažinti rankinį darbą.</span>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="box">
+                <h3 data-i18n="nextSteps">Kitas žingsnis (po MVP)</h3>
+                <p data-i18n="nextStepsDesc">Jei IT patvirtins – galima įdiegti automatinį įkėlimą, kad neliktų rankinio importo.</p>
+                <div class="row" style="margin-top:10px">
+                  <span class="chip" data-i18n="api">API</span>
+                  <span class="chip" data-i18n="db">DB staging</span>
+                  <span class="chip" data-i18n="drive">Drive/S3</span>
+                  <span class="chip" data-i18n="rbac">SSO/RBAC</span>
+                </div>
+
+                <div class="field" style="margin-top:12px">
+                  <label data-i18n="feedback">Pastabos sprendimo tobulinimui</label>
+                  <textarea placeholder="Kas būtų svarbiausia vėlesniame etape?"></textarea>
+                </div>
+
+                <div class="row" style="margin-top:12px">
+                  <button class="btn">🧩 <span data-i18n="createSupplierProfile">Sukurti dar vieną tiekėjo profilį</span></button>
+                  <button class="btn ghost">🔄 <span data-i18n="startNew">Pradėti naują importą</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="actions">
+          <div class="right">
+            <button class="btn" data-prev="6">⬅️ <span data-i18n="back">Atgal</span></button>
+            <button class="btn primary" data-prev="0">🏁 <span data-i18n="finish">Baigti</span></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Help Modal -->
+      <div id="modal" style="display:none; position:fixed; inset:0; background: rgba(0,0,0,.55); z-index: 100; padding: 18px;">
+        <div style="max-width: 980px; margin: 6vh auto; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.12); border-radius: 18px; box-shadow: var(--shadow); overflow:hidden;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,.10);">
+            <div>
+              <div style="font-weight:900" data-i18n="helpTitle">Kas čia pavaizduota?</div>
+              <div class="small" data-i18n="helpSubtitle">UI maketas sprendimui: tiekėjų failai → mapping → validacija → kortelės → aprašymai → eksportas.</div>
+            </div>
+            <button class="btn ghost" id="closeModal">✖ <span data-i18n="close">Uždaryti</span></button>
+          </div>
+          <div style="padding: 14px 16px;">
+            <div class="grid">
+              <div class="col-6">
+                <div class="box">
+                  <h3 data-i18n="helpWhy">Kodėl svarbus mapping + validacija?</h3>
+                  <p data-i18n="helpWhyDesc">Nes kritinės klaidos yra kaina ir likutis. Sistema turi blokuoti eksportą, kol šie laukai teisingi. Vėliau galima automatiką didinti, kai yra tiekėjo profilis.</p>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="box">
+                  <h3 data-i18n="helpHow">Kaip mažinamas rankinis darbas?</h3>
+                  <p data-i18n="helpHowDesc">Išsaugojamas tiekėjo profilis (mapping + transformacijos), įvedamas sinonimų žodynas (spalvos, medžiagos), o peržiūra atliekama tik „flag'intiems“ atvejams.</p>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="notice">
+                  <strong data-i18n="helpNote">Pastaba:</strong>
+                  <span data-i18n="helpNoteDesc">Šis HTML skirtas demonstracijai sprendimų priėmėjams. Tikroje sistemoje ekranai būtų integruoti su importo pipeline, vartotojų rolėmis ir audit’u.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    // --- Simple i18n (LT/EN) ---
+    const dict = {
+      lt: {
+        appTitle: "Membershop AI Importo Asistentas",
+        appSubtitle: "Tiekėjų failų mappingas → kortelės → aprašymai → eksportas į importo formatą",
+        sessionLabel: "Sesija:",
+        modeLabel: "Režimas:",
+        modeReview: "Peržiūra visada",
+        modeFlagged: "Peržiūra tik „flag'intiems“",
+        modeAuto: "Automatinis",
+        help: "Pagalba",
+        downloadMock: "Atsisiųsti maketą",
+        workflow: "Darbo eiga",
+        quick: "Greiti indikatoriai",
+        kpi1: "Tikslinis laiko sutaupymas",
+        kpi2: "Tikslinis klaidų lygis",
+        kpiTrend: "+ automatikos efektas",
+        kpiTrend2: "griežti vartai",
+        footerNote: "Pastaba: tai yra interaktyvus UI maketas (demo). Jis rodo funkcionalumą ir ekranų logiką, bet nerealizuoja tikro importo.",
+
+        s1Title: "Įkelti failą",
+        s1Desc: "XLS/XLSX/CSV – sistema automatiškai aptinka struktūrą",
+        s1Badge: "Naujas tiekėjas",
+        s2Title: "Mapping peržiūra",
+        s2Desc: "Stulpelių priskyrimas prie Membershop šablono su „confidence“",
+        s2Badge: "Reikia patvirtinti",
+        s3Title: "Validacija & normalizacija",
+        s3Desc: "Kaina, likutis, dydžiai, spalvos, vienetai, leidžiamos reikšmės",
+        s3Badge: "5 flag'ai",
+        s4Title: "Kortelių generavimas",
+        s4Desc: "Variantai (unpivot), nuotraukos, kainos, likučiai → XLSX/CSV/JSON",
+        s4Badge: "Paruošta peržiūrai",
+        s5Title: "Aprašymų generavimas",
+        s5Desc: "LT (ir EN) trumpas aprašymas + SEO meta, su draudžiamų teiginių filtru",
+        s5Badge: "Laukia vykdymo",
+        s6Title: "Foto analizė (pagal poreikį)",
+        s6Desc: "Kai trūksta tipo/kategorijos/spalvos arba konfliktas",
+        s6Badge: "Išimtiniais atvejais",
+        s7Title: "Galutinis patvirtinimas",
+        s7Desc: "Peržiūra: tik flag'ai / pavyzdys / viskas. Audit trail + rollback",
+        s7Badge: "Prieš publikavimą",
+        s8Title: "Eksportas / įkėlimas",
+        s8Desc: "Sugeneruotas importo failas arba įkėlimas per API/DB (vėlesnis etapas)",
+        s8Badge: "XLSX atsisiuntimas",
+
+        p1Title: "1. Įkelti tiekėjo failą",
+        p1Desc: "Įkelkite XLS/XLSX/CSV. Sistema automatiškai aptiks headerius, eilučių skaičių, galimą „matrix“ formatą (dydžių stulpeliai) ir pasiūlys mapping’ą į Membershop šabloną.",
+        tabUpload: "Įkėlimas",
+        tabSupplierProfile: "Tiekėjo profilis",
+        dropTitle: "Nutempkite failą čia arba pasirinkite iš kompiuterio",
+        dropSub: "Palaikomi formatai: XLS, XLSX, CSV. Rekomenduojama: iki 200 MB vienam failui.",
+        chooseFile: "Pasirinkti failą",
+        useDemo: "Naudoti demo failą",
+        autoDetect: "Automatinė analizė (preview)",
+        autoDetectDesc: "Po įkėlimo sistema parodys, ką aptiko, ir įspės apie rizikas (pvz. unpivot, trūkstamus privalomus laukus).",
+        rows: "Eilučių",
+        cols: "Stulpelių",
+        issues: "Flag'ų",
+        matrix: "Matrix (dydžiai)",
+        header2rows: "Headeriai 2 eil.",
+        critical: "Kritinė",
+        criticalFound: "Rasta kritinių problemų:",
+        criticalExample: "2 eilutėse trūksta kainos, 1 eilutėje likutis neigiamas. Eksportas bus blokuojamas, kol pataisyta.",
+        context: "Kontekstas",
+        supplier: "Tiekėjas",
+        supplierOther: "Kitas (naujas)",
+        supplierHint: "Jei tai naujas tiekėjas – po mapping patvirtinimo profilis bus išsaugotas kitam kartui.",
+        categoryHintLabel: "Numatoma kategorija (nebūtina)",
+        catAuto: "Automatiškai nustatyti",
+        catMixed: "Mišri (bus skaidoma)",
+        languageOut: "Reikalinga kalba",
+        both: "LT + EN",
+        languageOutHint: "Aprašymai gali būti generuojami LT ir (pasirinktinai) EN. UI galima perjungti LT/EN.",
+        saveProfile: "Išsaugoti tiekėjo profilį",
+        saveYes: "Taip (rekomenduojama)",
+        saveNo: "Ne",
+        security: "Sauga ir auditas",
+        securityDesc: "Kiekvienas veiksmas (įkėlimas, mapping patvirtinimas, eksportas) įrašomas į audit log’ą. MVP: failas atsisiunčiamas kaip XLSX.",
+        auditOn: "Auditas: įjungtas",
+        piiNo: "PII: nėra",
+        outputXlsx: "Output: XLSX",
+        navHint1: "Patarimas: pirmą kartą su nauju tiekėju rinkitės „Peržiūra visada“.",
+        next: "Tęsti",
+
+        p2Title: "2. Mapping peržiūra ir patvirtinimas",
+        p2Desc: "Sistema pasiūlo stulpelių priskyrimą prie Membershop šablono (kanoninės schemos). Vartotojas gali pataisyti, patvirtinti ir išsaugoti kaip tiekėjo profilį.",
+        confidenceLegend: "Confidence:",
+        confHigh: "aukštas",
+        confMed: "vidutinis",
+        confLow: "žemas",
+        mappingTableTitle: "Mapping lentelė",
+        mappingTableDesc: "Kairėje – tiekėjo stulpelis, dešinėje – Membershop laukas. Matysite pavyzdines reikšmes ir įspėjimus.",
+        thSource: "Tiekėjo stulpelis",
+        thSample: "Pavyzdys",
+        thTarget: "Membershop laukas",
+        thConf: "Confidence",
+        thStatus: "Statusas",
+        conf98: "98%",
+        ok: "OK",
+        needsNorm: "Reikia normalizuoti",
+        needsUnpivot: "Reikia unpivot",
+        criticalBlock: "Kritinė: neigiamas",
+        missing: "Trūksta reikšmių",
+        dedup: "Dedup pagal URL",
+        supplierDescEx: "„Best quality, bestseller…“",
+        needsFilter: "Reikia claim filtro",
+        mappingRulesTitle: "Taisyklės ir pasirinkimai",
+        mappingRulesDesc: "Čia nustatote kritinius laukus, konfliktų prioritetą ir ar leisti AI spėti. Tai tiesiogiai veikia patikimumą.",
+        idRule: "Unikalus variantas (SKU) taisyklė",
+        idRule1: "EAN",
+        idRule2: "Prekės kodas + dydis + spalva",
+        idRule3: "Prekės kodas + dydis",
+        idRuleHint: "Rekomenduojama suderinti su IT/importo schema, kad nebūtų dublikatų.",
+        conflictRule: "Konfliktų prioritetas",
+        conflictExcel: "Excel yra tiesa",
+        conflictUrl: "URL yra tiesa",
+        conflictHybrid: "Excel > URL > Foto",
+        conflictHint: "Pagal atsakymus: Excel yra tiesa (MVP).",
+        qualityGate: "Kokybės vartai (kritiniai):",
+        qualityGateDesc: "neteisinga kaina arba likutis blokuoja eksportą. Kiti neatitikimai – „flag“ peržiūrai.",
+        saveSupplierProfile: "Išsaugoti mapping’ą kaip tiekėjo profilį",
+        yes: "Taip",
+        no: "Ne",
+        profileHint: "Tai leidžia 2-ą kartą automatiškai map’inti 90–99% tikslumu.",
+        unknownCols: "Neatpažinti stulpeliai",
+        unknownAi: "Bandyt per AI spėti ir pažymėti „needs review“",
+        unknownIgnore: "Ignoruoti",
+        unknownAsk: "Privalomai priskirti ranka",
+        applyFixes: "Pritaikyti pataisymus (demo)",
+        mappingPending: "Statusas: laukia patvirtinimo",
+        approveMapping: "Patvirtinti mapping’ą",
+        saveProfileBtn: "Išsaugoti profilį",
+        back: "Atgal",
+
+        p3Title: "3. Validacija ir normalizacija",
+        p3Desc: "Sistema patikrina privalomus laukus, formatus ir leidžiamas reikšmes. Kritinės klaidos (kaina, likutis) blokuoja eksportą, kiti neatitikimai – „flag“ peržiūrai.",
+        blocked: "Eksportas: užblokuotas",
+        flags: "Flag'ai: 5",
+        flagsList: "Flag'ų sąrašas",
+        flagsDesc: "Matote tik problematiškus įrašus. Galite pataisyti reikšmes, pritaikyti normalizaciją, arba pažymėti „ignore“ (jei leidžiama).",
+        thType: "Tipas",
+        thWhere: "Kur",
+        thProblem: "Problema",
+        thSuggested: "Siūlomas sprendimas",
+        thAction: "Veiksmas",
+        warning: "Įspėjimas",
+        missingPrice: "Trūksta kainos",
+        useAltPrice: "Naudoti „RETAIL_PRICE“ jei yra",
+        apply: "Pritaikyti",
+        negQty: "Likutis neigiamas (-1)",
+        setZero: "Nustatyti į 0 ir pažymėti OOS",
+        notAllowedColor: "Spalva „Blue“ nėra leidžiamų reikšmių sąraše",
+        mapToBlue: "Map’inti į „Mėlyna“ (sinonimas)",
+        normalize: "Normalizuoti",
+        sizeFormat: "Dydžio formatas „W30/L32“",
+        splitSize: "Skaidyti į WAIST=30, LENGTH=32",
+        transform: "Transformuoti",
+        dupPhotos: "Dublikuotos nuotraukos (URL kartojasi)",
+        dedupHint: "Pašalinti dublikatus",
+        dedupBtn: "Dedup",
+        applyAll: "Pritaikyti visus siūlomus sprendimus",
+        stillBlocked: "Dar yra 2 kritinės klaidos",
+        rulesPanel: "Validacijos taisyklės (konfigūruojama)",
+        rulesPanelDesc: "Taisyklės gali skirtis pagal kategoriją. MVP – bendros kritinės taisyklės kainai ir likučiui.",
+        priceRules: "Kainos taisyklės",
+        priceNotEmpty: "Negali būti tuščia",
+        priceNotNegative: "Negali būti neigiama",
+        price2dec: "2 skaičiai po kablelio",
+        qtyRules: "Likučio taisyklės",
+        qtyNotNegative: "Negali būti neigiamas",
+        qtyInteger: "Turi būti sveikas",
+        qtyZeroOk: "0 leidžiama (OOS)",
+        allowedValues: "Leidžiamos reikšmės",
+        allowedStrict: "Griežtai: tik iš sąrašo (spalvos/medžiagos)",
+        allowedSuggest: "Iš sąrašo + siūlyti naujas patvirtinimui",
+        allowedLoose: "Laisvai (nerekomenduojama)",
+        allowedHint: "Pagal atsakymus: griežtai (būtina).",
+        fastWin: "Greitas laimėjimas:",
+        fastWinDesc: "sinonimų žodynas (spalvos, medžiagos, lytis) sumažina klaidas ir rankinį darbą.",
+        recheck: "Perpatikrinti",
+        previewChanges: "Pakeitimų peržiūra",
+        previewChangesDesc: "Prieš taikant masiškai, galima pamatyti pavyzdį „prieš/po“.",
+        before: "Prieš",
+        after: "Po",
+
+        p4Title: "4. Prekės kortelių generavimas (importo failas)",
+        p4Desc: "Sugeneruojamas Membershop importo failas (MVP: XLSX). Sistema sukuria variantus, sutvarko nuotraukas, pritaiko taisykles ir paruošia peržiūrai.",
+        ready: "Paruošta",
+        outFormat: "Formatas: XLSX",
+        outputPreview: "Rezultato peržiūra (pavyzdys)",
+        outputPreviewDesc: "Rodoma 10 eilučių iš sugeneruoto failo. Galima filtruoti flag’intus, arba peržiūrėti atsitiktinį pavyzdį.",
+        view: "Peržiūra:",
+        reviewFlagged: "Tik flag'inti",
+        reviewSample: "Atsitiktinis pavyzdys (20–50)",
+        reviewAll: "Visas failas",
+        noCritical: "Kritinių: 0",
+        tSku: "SKU",
+        tEan: "EAN",
+        tName: "Pavadinimas",
+        tSize: "Dydis",
+        tColor: "Spalva",
+        tQty: "Likutis",
+        tPrice: "Kaina",
+        tPhotos: "Foto",
+        exName: "Džinsai vyrams, tiesaus kirpimo",
+        oos: "OOS",
+        downloadXlsx: "Atsisiųsti XLSX",
+        viewDiff: "Peržiūrėti pakeitimus (diff)",
+        exportSettings: "Eksporto nustatymai",
+        exportSettingsDesc: "MVP: atsisiunčiamas XLSX. Vėliau: eksportas į CSV/JSON, įkėlimas per API ar DB staging.",
+        format: "Formatas",
+        fileName: "Failo pavadinimas",
+        audit: "Auditas",
+        auditRequired: "Privalomas (įjungta)",
+        auditOff: "Išjungta",
+        auditHint: "Audit’e saugoma: kas įkėlė, kas patvirtino, kokios taisyklės taikytos, kada eksportuota.",
+        supplierProfiles: "Tiekėjų profiliai:",
+        supplierProfilesDesc: "kiekvienam tiekėjui išsaugomas mapping + transformacijos (pvz. unpivot), todėl vėliau rankinio darbo beveik nelieka.",
+        approveBlock: "Patvirtinimas",
+        approveBlockDesc: "Prieš pereinant į aprašymų generavimą, vartotojas patvirtina, kad kortelės teisingos.",
+        approveCards: "Patvirtinti korteles",
+        pending: "Laukia",
+
+        p5Title: "5. Aprašymų generavimas (LT / EN)",
+        p5Desc: "Generuojami trumpi aprašymai (1–2 sakiniai) ir SEO meta laukų variantai. Taikomas draudžiamų teiginių filtras (pvz., „perkamiausias“, „geriausios kokybės“, superliatyvai su „-iausias“, „veganiškas“ ir pan.).",
+        langOut: "Išvedimo kalba:",
+        genSettings: "Generavimo nustatymai",
+        tone: "Tonas",
+        toneNeutral: "Neutralus (rekomenduojama)",
+        tonePremium: "Premium",
+        toneFriendly: "Draugiškas",
+        toneTechnical: "Techninis",
+        sourceText: "Šaltiniai",
+        srcFactsOnly: "Tik patvirtinti atributai (fact-only)",
+        srcFactsPlusSupplier: "Atributai + perrašyti tiekėjo aprašymą",
+        seoLimits: "SEO limitai",
+        seoDefault: "Default (Title ~60, Description ~155)",
+        seoCustom: "Custom",
+        uniqueness: "Unikalumo kontrolė",
+        uniqHigh: "Aukšta (vengti dubliavimo)",
+        uniqMed: "Vidutinė",
+        uniqLow: "Žema",
+        claimsFilter: "Claims filtras:",
+        claimsFilterDesc: "automatiškai pašalina arba perrašo draudžiamus teiginius ir pažymi log’e.",
+        runGen: "Generuoti aprašymus",
+        preview: "Peržiūrėti pavyzdį",
+        notRun: "Neveikdyta",
+        genPreview: "Generavimo pavyzdys (1 prekė)",
+        shortDesc: "Trumpas aprašymas",
+        seoMeta: "SEO meta",
+        filterApplied: "Filtras pritaikytas:",
+        filterAppliedDesc: "aptiktas draudžiamas teiginys („perkamiausias“) – perrašyta į neutralų apibūdinimą.",
+        reviewGen: "Peržiūra ir patvirtinimas",
+        reviewGenDesc: "Galite peržiūrėti tik flag’intus, atsitiktinį pavyzdį arba viską. Po patvirtinimo aprašymai įtraukiami į eksportą.",
+        reviewMode: "Peržiūros režimas",
+        photoAssist: "Foto analizė (pagal poreikį)",
+        photoOnDemand: "Įjungti tik trūkstamiems laukams",
+        photoOff: "Išjungti",
+        photoHint: "Rekomenduojama: naudoti tik tada, kai trūksta tipo/kategorijos/spalvos arba konfliktas.",
+        approveTexts: "Patvirtinti aprašymus",
+        policy: "Turinio politika (pavyzdys)",
+        banVegan: "„veganiškas“",
+        banBest: "„geriausios kokybės“",
+        banBestseller: "„perkamiausias“",
+        banSuperl: "„-iausias“",
+        policyHint: "Draudžiamų teiginių sąrašas gali būti administruojamas (per UI ar konfigūraciją) ir taikomas automatiškai.",
+        nextToFinal: "Į galutinį patvirtinimą",
+
+        p6Title: "6. Foto analizė (pagal poreikį)",
+        p6Desc: "Naudojama tik tada, kai trūksta informacijos (pvz. produkto tipas, spalva) arba reikia patikrinti ar nuotraukos atitinka pavadinimą. Tai sumažina rankinį darbą, bet naudojama selektyviai dėl kaštų ir greičio.",
+        onDemand: "On-demand",
+        images: "Nuotraukos: 4",
+        photoQueue: "Eilė foto analizei (pavyzdys)",
+        photoQueueDesc: "Sistema analizuoja tik tas prekes, kurioms trūksta laukų arba yra konfliktas. Rezultatai pateikiami su confidence ir siūlomais atributais.",
+        thSku: "SKU",
+        thReason: "Priežastis",
+        thSuggestion: "Siūlomi atributai",
+        needColor: "Trūksta spalvos",
+        needType: "Neaiškus tipas (batai vs šlepetės)",
+        mismatch: "Galimas neatitikimas (foto vs pavadinimas)",
+        mismatchHint: "Rekomenduojama: flag peržiūrai",
+        flag: "Flag",
+        runVision: "Vykdyti foto analizę",
+        visionSettings: "Nustatymai",
+        visionControls: "Kontrolė",
+        whenUse: "Kada naudoti",
+        whenMissing: "Kai trūksta tipo/kategorijos/spalvos",
+        whenConflict: "Kai konfliktas tarp šaltinių",
+        whenAlways: "Visada (nerekomenduojama)",
+        confidenceThreshold: "Confidence slenkstis auto pritaikymui",
+        confidenceThresholdHint: "Žemiau slenksčio – privaloma peržiūra.",
+        tip: "Patarimas:",
+        tipDesc: "Foto analizę naudokite selektyviai, kad netrukdytų 100k eilučių/mėn. masteliui.",
+
+        p7Title: "7. Galutinis patvirtinimas ir auditas",
+        p7Desc: "Prieš eksportą: peržiūros režimas, audit trail, galimybė rollback. Vartotojas patvirtina, kad kortelės ir aprašymai paruošti publikavimui.",
+        readyToExport: "Paruošta eksportui",
+        auditTrail: "Audit trail",
+        finalChecklist: "Checklist (privaloma)",
+        noCritical2: "Kritinių klaidų nėra.",
+        noCriticalDesc: "Kaina ir likutis validuoti. Likę neatitikimai – sutvarkyti arba pažymėti peržiūrai.",
+        cardsOk: "Kortelės",
+        cardsApproved: "Patvirtinta",
+        cardsOkHint: "Variantai sugeneruoti, nuotraukos sutvarkytos, importo schema atitinka.",
+        textsOk: "Aprašymai",
+        textsApproved: "Patvirtinta",
+        textsOkHint: "Pritaikytas claims filtras, SEO meta sugeneruota, dubliavimas kontroliuojamas.",
+        viewAudit: "Peržiūrėti audit log",
+        rollback: "Rollback",
+        auditPreview: "Audit log (pavyzdys)",
+        thTime: "Laikas",
+        thEvent: "Įvykis",
+        thWho: "Kas",
+        thDetails: "Detalės",
+        evUpload: "Įkeltas failas",
+        evMapping: "Patvirtintas mapping",
+        evFix: "Pritaikytos validacijos pataisos",
+        evGenCards: "Sugeneruotos kortelės",
+        evGenText: "Sugeneruoti aprašymai",
+        evApprove: "Patvirtinta eksportui",
+        finalOptions: "Eksporto parinktys",
+        exportMode: "Eksporto būdas",
+        downloadOnly: "Atsisiųsti failą (MVP)",
+        uploadDrive: "Įkelti į Drive/S3 (vėliau)",
+        apiPush: "Įkelti per API (vėliau)",
+        dbStage: "Į DB staging (vėliau)",
+        approveRole: "Kas tvirtina eksportą",
+        roleTeam: "Prekių komanda",
+        roleLead: "Atsakingas asmuo / vadovas",
+        roleRbac: "Pagal roles (RBAC)",
+        autoModeNote: "Automatinis režimas:",
+        autoModeNoteDesc: "galimas tik su patvirtintu tiekėjo profiliu ir aukštu confidence; kritinės taisyklės vis tiek blokuos eksportą.",
+        goExport: "Eiti į eksportą",
+        roadmap: "Roadmap (po MVP)",
+        roadmapDesc: "Sprendimai, kurie dažnai prašomi po pirmo MVP sėkmės.",
+        rm1: "API integracija",
+        rm2: "DB staging + approval",
+        rm3: "Daugkalbiai aprašymai",
+        rm4: "Išplėstinis PIM/DAM",
+        rm5: "Kainodaros taisyklės",
+
+        p8Title: "8. Eksportas / įkėlimas į sistemą",
+        p8Desc: "MVP: sugeneruotas importo failas atsisiunčiamas. Vėliau galima pridėti automatinį įkėlimą į DB arba per API. Visada išlaikomas auditas ir atsekamumas.",
+        exportReady: "Failas paruoštas",
+        formatXlsx: "XLSX",
+        download: "Atsisiųsti",
+        downloadDesc: "Atsisiųskite failą ir įkelkite į Membershop importo procesą. Audit log’e užfiksuojama, kas ir kada eksportavo.",
+        downloadAudit: "Atsisiųsti audit CSV",
+        success: "Sėkmė:",
+        successDesc: "kortelės ir aprašymai sugeneruoti, patvirtinti ir paruošti įkėlimui. Tikslas – maksimaliai sumažinti rankinį darbą.",
+        nextSteps: "Kitas žingsnis (po MVP)",
+        nextStepsDesc: "Jei IT patvirtins – galima įdiegti automatinį įkėlimą, kad neliktų rankinio importo.",
+        api: "API",
+        db: "DB staging",
+        drive: "Drive/S3",
+        rbac: "SSO/RBAC",
+        feedback: "Pastabos sprendimo tobulinimui",
+        createSupplierProfile: "Sukurti dar vieną tiekėjo profilį",
+        startNew: "Pradėti naują importą",
+        finish: "Baigti",
+
+        helpTitle: "Kas čia pavaizduota?",
+        helpSubtitle: "UI maketas sprendimui: tiekėjų failai → mapping → validacija → kortelės → aprašymai → eksportas.",
+        close: "Uždaryti",
+        helpWhy: "Kodėl svarbus mapping + validacija?",
+        helpWhyDesc: "Nes kritinės klaidos yra kaina ir likutis. Sistema turi blokuoti eksportą, kol šie laukai teisingi. Vėliau galima automatiką didinti, kai yra tiekėjo profilis.",
+        helpHow: "Kaip mažinamas rankinis darbas?",
+        helpHowDesc: "Išsaugojamas tiekėjo profilis (mapping + transformacijos), įvedamas sinonimų žodynas (spalvos, medžiagos), o peržiūra atliekama tik „flag'intiems“ atvejams.",
+        helpNote: "Pastaba:",
+        helpNoteDesc: "Šis HTML skirtas demonstracijai sprendimų priėmėjams. Tikroje sistemoje ekranai būtų integruoti su importo pipeline, vartotojų rolėmis ir audit’u."
+      },
+      en: {
+        appTitle: "Membershop AI Import Assistant",
+        appSubtitle: "Supplier files mapping → product cards → descriptions → export to import format",
+        sessionLabel: "Session:",
+        modeLabel: "Mode:",
+        modeReview: "Always review",
+        modeFlagged: "Review only flagged",
+        modeAuto: "Automatic",
+        help: "Help",
+        downloadMock: "Download mockup",
+        workflow: "Workflow",
+        quick: "Quick indicators",
+        kpi1: "Target time saved",
+        kpi2: "Target error rate",
+        kpiTrend: "+ automation impact",
+        kpiTrend2: "strict gates",
+        footerNote: "Note: this is an interactive UI mockup (demo). It shows screens and logic, but it does not implement real imports.",
+
+        s1Title: "Upload file",
+        s1Desc: "XLS/XLSX/CSV – automatic structure detection",
+        s1Badge: "New supplier",
+        s2Title: "Mapping review",
+        s2Desc: "Column mapping to Membershop template with confidence",
+        s2Badge: "Needs approval",
+        s3Title: "Validation & normalization",
+        s3Desc: "Price, stock, sizes, colors, units, allowed values",
+        s3Badge: "5 flags",
+        s4Title: "Generate cards",
+        s4Desc: "Variants (unpivot), photos, price, stock → XLSX/CSV/JSON",
+        s4Badge: "Ready for review",
+        s5Title: "Generate descriptions",
+        s5Desc: "LT (and EN) short description + SEO meta with claim filter",
+        s5Badge: "Waiting",
+        s6Title: "Photo analysis (as needed)",
+        s6Desc: "When type/category/color missing or conflict",
+        s6Badge: "Exceptional cases",
+        s7Title: "Final approval",
+        s7Desc: "Review: flagged/sample/all. Audit trail + rollback",
+        s7Badge: "Before publishing",
+        s8Title: "Export / upload",
+        s8Desc: "Export file or later API/DB upload",
+        s8Badge: "XLSX download",
+
+        p1Title: "1. Upload supplier file",
+        p1Desc: "Upload XLS/XLSX/CSV. The system detects headers, row count, possible matrix format (size columns) and proposes mapping to the Membershop template.",
+        tabUpload: "Upload",
+        tabSupplierProfile: "Supplier profile",
+        dropTitle: "Drop a file here or choose from your computer",
+        dropSub: "Supported: XLS, XLSX, CSV. Recommended: up to 200 MB per file.",
+        chooseFile: "Choose file",
+        useDemo: "Use demo file",
+        autoDetect: "Automatic analysis (preview)",
+        autoDetectDesc: "After upload the system shows what it detected and warns about risks (e.g., unpivot, missing required fields).",
+        rows: "Rows",
+        cols: "Columns",
+        issues: "Flags",
+        matrix: "Matrix (sizes)",
+        header2rows: "Headers: 2 rows",
+        critical: "Critical",
+        criticalFound: "Critical issues found:",
+        criticalExample: "Price missing in 2 rows, stock negative in 1 row. Export is blocked until fixed.",
+        context: "Context",
+        supplier: "Supplier",
+        supplierOther: "Other (new)",
+        supplierHint: "If new supplier – after mapping approval a profile will be saved for next time.",
+        categoryHintLabel: "Expected category (optional)",
+        catAuto: "Auto-detect",
+        catMixed: "Mixed (will be split)",
+        languageOut: "Content language",
+        both: "LT + EN",
+        languageOutHint: "Descriptions can be generated in LT and optionally EN. UI supports LT/EN toggle.",
+        saveProfile: "Save supplier profile",
+        saveYes: "Yes (recommended)",
+        saveNo: "No",
+        security: "Security & audit",
+        securityDesc: "Every action (upload, mapping approval, export) is recorded in audit logs. MVP: downloadable XLSX.",
+        auditOn: "Audit: enabled",
+        piiNo: "PII: none",
+        outputXlsx: "Output: XLSX",
+        navHint1: "Tip: for a new supplier start with “Always review”.",
+        next: "Continue",
+
+        p2Title: "2. Mapping review & approval",
+        p2Desc: "The system proposes mapping from supplier columns to the Membershop canonical schema. Users can adjust, approve and save as a supplier profile.",
+        confidenceLegend: "Confidence:",
+        confHigh: "high",
+        confMed: "medium",
+        confLow: "low",
+        mappingTableTitle: "Mapping table",
+        mappingTableDesc: "Left: supplier column. Right: Membershop field. See samples and warnings.",
+        thSource: "Supplier column",
+        thSample: "Sample",
+        thTarget: "Membershop field",
+        thConf: "Confidence",
+        thStatus: "Status",
+        conf98: "98%",
+        ok: "OK",
+        needsNorm: "Needs normalization",
+        needsUnpivot: "Needs unpivot",
+        criticalBlock: "Critical: negative",
+        missing: "Missing values",
+        dedup: "Dedup by URL",
+        supplierDescEx: "\"Best quality, bestseller…\"",
+        needsFilter: "Needs claims filter",
+        mappingRulesTitle: "Rules & options",
+        mappingRulesDesc: "Define critical fields, conflict priority and whether AI may guess. This directly affects reliability.",
+        idRule: "Unique variant (SKU) rule",
+        idRule1: "EAN",
+        idRule2: "Product code + size + color",
+        idRule3: "Product code + size",
+        idRuleHint: "Align with IT/import schema to avoid duplicates.",
+        conflictRule: "Conflict priority",
+        conflictExcel: "Excel is the source of truth",
+        conflictUrl: "URL is the source of truth",
+        conflictHybrid: "Excel > URL > Photo",
+        conflictHint: "Based on answers: Excel is truth (MVP).",
+        qualityGate: "Quality gate (critical):",
+        qualityGateDesc: "wrong price or stock blocks export. Other mismatches become flags for review.",
+        saveSupplierProfile: "Save mapping as supplier profile",
+        yes: "Yes",
+        no: "No",
+        profileHint: "This makes next imports 90–99% auto-mapped.",
+        unknownCols: "Unknown columns",
+        unknownAi: "Let AI guess and mark as needs review",
+        unknownIgnore: "Ignore",
+        unknownAsk: "Must map manually",
+        applyFixes: "Apply fixes (demo)",
+        mappingPending: "Status: pending approval",
+        approveMapping: "Approve mapping",
+        saveProfileBtn: "Save profile",
+        back: "Back",
+
+        p3Title: "3. Validation & normalization",
+        p3Desc: "The system checks required fields, formats and allowed values. Critical errors (price, stock) block export; others are flagged for review.",
+        blocked: "Export: blocked",
+        flags: "Flags: 5",
+        flagsList: "Flags list",
+        flagsDesc: "You see only problematic records. Fix values, apply normalization, or ignore (if allowed).",
+        thType: "Type",
+        thWhere: "Where",
+        thProblem: "Problem",
+        thSuggested: "Suggested fix",
+        thAction: "Action",
+        warning: "Warning",
+        missingPrice: "Price missing",
+        useAltPrice: "Use RETAIL_PRICE if available",
+        apply: "Apply",
+        negQty: "Negative stock (-1)",
+        setZero: "Set to 0 and mark OOS",
+        notAllowedColor: "Color “Blue” is not in allowed values",
+        mapToBlue: "Map to “Mėlyna” via synonym",
+        normalize: "Normalize",
+        sizeFormat: "Size format “W30/L32”",
+        splitSize: "Split into WAIST=30, LENGTH=32",
+        transform: "Transform",
+        dupPhotos: "Duplicate photos (URL repeats)",
+        dedupHint: "Remove duplicates",
+        dedupBtn: "Dedup",
+        applyAll: "Apply all suggested fixes",
+        stillBlocked: "Still 2 critical errors",
+        rulesPanel: "Validation rules (configurable)",
+        rulesPanelDesc: "Rules may differ by category. MVP – shared critical rules for price and stock.",
+        priceRules: "Price rules",
+        priceNotEmpty: "Cannot be empty",
+        priceNotNegative: "Cannot be negative",
+        price2dec: "2 decimals",
+        qtyRules: "Stock rules",
+        qtyNotNegative: "Cannot be negative",
+        qtyInteger: "Must be integer",
+        qtyZeroOk: "0 allowed (OOS)",
+        allowedValues: "Allowed values",
+        allowedStrict: "Strict: only from list (colors/materials)",
+        allowedSuggest: "From list + suggest new for approval",
+        allowedLoose: "Loose (not recommended)",
+        allowedHint: "Based on answers: strict (required).",
+        fastWin: "Quick win:",
+        fastWinDesc: "A synonym dictionary (colors, materials, gender) reduces errors and manual work.",
+        recheck: "Re-check",
+        previewChanges: "Changes preview",
+        previewChangesDesc: "Before bulk apply, view before/after example.",
+        before: "Before",
+        after: "After",
+
+        p4Title: "4. Generate product cards (import file)",
+        p4Desc: "Generates Membershop import file (MVP: XLSX). Creates variants, cleans photos, applies rules and prepares for review.",
+        ready: "Ready",
+        outFormat: "Format: XLSX",
+        outputPreview: "Output preview (sample)",
+        outputPreviewDesc: "Shows 10 rows from generated file. You can filter flagged, view a sample or the full file.",
+        view: "Review:",
+        reviewFlagged: "Flagged only",
+        reviewSample: "Random sample (20–50)",
+        reviewAll: "Full file",
+        noCritical: "Critical: 0",
+        tSku: "SKU",
+        tEan: "EAN",
+        tName: "Name",
+        tSize: "Size",
+        tColor: "Color",
+        tQty: "Stock",
+        tPrice: "Price",
+        tPhotos: "Photos",
+        exName: "Men’s straight-fit jeans",
+        oos: "OOS",
+        downloadXlsx: "Download XLSX",
+        viewDiff: "View diff",
+        exportSettings: "Export settings",
+        exportSettingsDesc: "MVP: downloadable XLSX. Later: CSV/JSON export and API/DB staging upload.",
+        format: "Format",
+        fileName: "File name",
+        audit: "Audit",
+        auditRequired: "Required (enabled)",
+        auditOff: "Disabled",
+        auditHint: "Audit stores: who uploaded, who approved, what rules applied, when exported.",
+        supplierProfiles: "Supplier profiles:",
+        supplierProfilesDesc: "Each supplier has saved mapping + transforms (e.g., unpivot), reducing manual work dramatically.",
+        approveBlock: "Approval",
+        approveBlockDesc: "Before generating descriptions, user confirms cards are correct.",
+        approveCards: "Approve cards",
+        pending: "Pending",
+
+        p5Title: "5. Generate descriptions (LT / EN)",
+        p5Desc: "Generates short descriptions (1–2 sentences) and SEO meta. Applies a banned-claims filter (e.g., \"bestseller\", \"best quality\", superlatives, \"vegan\", etc.).",
+        langOut: "Output language:",
+        genSettings: "Generation settings",
+        tone: "Tone",
+        toneNeutral: "Neutral (recommended)",
+        tonePremium: "Premium",
+        toneFriendly: "Friendly",
+        toneTechnical: "Technical",
+        sourceText: "Sources",
+        srcFactsOnly: "Approved attributes only (fact-only)",
+        srcFactsPlusSupplier: "Attributes + rewrite supplier description",
+        seoLimits: "SEO limits",
+        seoDefault: "Default (Title ~60, Description ~155)",
+        seoCustom: "Custom",
+        uniqueness: "Uniqueness control",
+        uniqHigh: "High (avoid duplicates)",
+        uniqMed: "Medium",
+        uniqLow: "Low",
+        claimsFilter: "Claims filter:",
+        claimsFilterDesc: "Automatically removes/rewrites banned claims and records it in logs.",
+        runGen: "Generate descriptions",
+        preview: "Preview sample",
+        notRun: "Not run",
+        genPreview: "Generated example (1 product)",
+        shortDesc: "Short description",
+        seoMeta: "SEO meta",
+        filterApplied: "Filter applied:",
+        filterAppliedDesc: "A banned claim (“bestseller”) was detected and rewritten into a neutral phrasing.",
+        reviewGen: "Review & approval",
+        reviewGenDesc: "Review flagged, sample or full. After approval, descriptions are included in export.",
+        reviewMode: "Review mode",
+        photoAssist: "Photo analysis (as needed)",
+        photoOnDemand: "Enable only for missing fields",
+        photoOff: "Disable",
+        photoHint: "Recommended: use only when type/category/color is missing or there's a conflict.",
+        approveTexts: "Approve descriptions",
+        policy: "Content policy (example)",
+        banVegan: "\"vegan\"",
+        banBest: "\"best quality\"",
+        banBestseller: "\"bestseller\"",
+        banSuperl: "superlatives",
+        policyHint: "The banned-claims list can be administered and applied automatically.",
+        nextToFinal: "Go to final approval",
+
+        p6Title: "6. Photo analysis (as needed)",
+        p6Desc: "Used only when information is missing (e.g., product type, color) or to check photo vs title mismatch. Helps reduce manual work but should be selective for scale.",
+        onDemand: "On-demand",
+        images: "Photos: 4",
+        photoQueue: "Photo analysis queue (sample)",
+        photoQueueDesc: "Analyzes only items with missing fields or conflicts. Results include confidence and suggested attributes.",
+        thSku: "SKU",
+        thReason: "Reason",
+        thSuggestion: "Suggested attributes",
+        needColor: "Color missing",
+        needType: "Unclear type (shoes vs slippers)",
+        mismatch: "Possible mismatch (photo vs title)",
+        mismatchHint: "Recommended: flag for review",
+        flag: "Flag",
+        runVision: "Run photo analysis",
+        visionSettings: "Settings",
+        visionControls: "Controls",
+        whenUse: "When to use",
+        whenMissing: "When type/category/color missing",
+        whenConflict: "When sources conflict",
+        whenAlways: "Always (not recommended)",
+        confidenceThreshold: "Confidence threshold for auto-apply",
+        confidenceThresholdHint: "Below threshold requires manual review.",
+        tip: "Tip:",
+        tipDesc: "Use photo analysis selectively to avoid slowing down monthly scale.",
+
+        p7Title: "7. Final approval & audit",
+        p7Desc: "Before export: review mode, audit trail, rollback option. User confirms cards and descriptions are ready.",
+        readyToExport: "Ready to export",
+        auditTrail: "Audit trail",
+        finalChecklist: "Checklist (required)",
+        noCritical2: "No critical errors.",
+        noCriticalDesc: "Price and stock validated. Remaining mismatches are fixed or flagged.",
+        cardsOk: "Cards",
+        cardsApproved: "Approved",
+        cardsOkHint: "Variants generated, photos cleaned, import schema matches.",
+        textsOk: "Descriptions",
+        textsApproved: "Approved",
+        textsOkHint: "Claims filter applied, SEO meta created, duplication controlled.",
+        viewAudit: "View audit log",
+        rollback: "Rollback",
+        auditPreview: "Audit log (sample)",
+        thTime: "Time",
+        thEvent: "Event",
+        thWho: "Who",
+        thDetails: "Details",
+        evUpload: "File uploaded",
+        evMapping: "Mapping approved",
+        evFix: "Validation fixes applied",
+        evGenCards: "Cards generated",
+        evGenText: "Descriptions generated",
+        evApprove: "Approved for export",
+        finalOptions: "Export options",
+        exportMode: "Export method",
+        downloadOnly: "Download file (MVP)",
+        uploadDrive: "Upload to Drive/S3 (later)",
+        apiPush: "Push via API (later)",
+        dbStage: "DB staging (later)",
+        approveRole: "Who approves export",
+        roleTeam: "Product team",
+        roleLead: "Responsible lead / manager",
+        roleRbac: "Role-based (RBAC)",
+        autoModeNote: "Automatic mode:",
+        autoModeNoteDesc: "Only with approved supplier profile and high confidence; critical rules still block export.",
+        goExport: "Go to export",
+        roadmap: "Roadmap (post MVP)",
+        roadmapDesc: "Common follow-up features after MVP success.",
+        rm1: "API integration",
+        rm2: "DB staging + approval",
+        rm3: "Multilingual descriptions",
+        rm4: "Advanced PIM/DAM",
+        rm5: "Pricing rules",
+
+        p8Title: "8. Export / upload to system",
+        p8Desc: "MVP: generated import file is downloaded. Later: automatic DB or API upload. Audit and traceability remain.",
+        exportReady: "File ready",
+        formatXlsx: "XLSX",
+        download: "Download",
+        downloadDesc: "Download the file and upload it via Membershop import. Audit log records who exported and when.",
+        downloadAudit: "Download audit CSV",
+        success: "Success:",
+        successDesc: "Cards and descriptions generated, approved and ready for upload. Goal: minimize manual work.",
+        nextSteps: "Next step (post MVP)",
+        nextStepsDesc: "If IT approves, automatic upload can remove manual importing.",
+        api: "API",
+        db: "DB staging",
+        drive: "Drive/S3",
+        rbac: "SSO/RBAC",
+        feedback: "Feedback for improvement",
+        createSupplierProfile: "Create another supplier profile",
+        startNew: "Start a new import",
+        finish: "Finish",
+
+        helpTitle: "What is shown here?",
+        helpSubtitle: "UI mockup: supplier files → mapping → validation → cards → descriptions → export.",
+        close: "Close",
+        helpWhy: "Why mapping + validation matters?",
+        helpWhyDesc: "Because critical errors are price and stock. Export must be blocked until these are correct. Automation can be increased later with supplier profiles.",
+        helpHow: "How manual work is reduced?",
+        helpHowDesc: "Supplier profiles are saved (mapping + transforms), synonym dictionaries are applied (colors, materials), and review is focused on flagged cases.",
+        helpNote: "Note:",
+        helpNoteDesc: "This HTML is for decision-maker demos. A real system integrates with pipeline, user roles and audit."
+      }
+    };
+
+    let lang = "lt";
+
+    function applyI18n(){
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const k = el.getAttribute("data-i18n");
+        if(dict[lang] && dict[lang][k] !== undefined){
+          el.textContent = dict[lang][k];
+        }
+      });
+      document.getElementById("langLabel").textContent = (lang === "lt" ? "LT" : "EN");
+
+      // Update dynamic chip for output language
+      const outLang = document.getElementById("contentLang")?.value || "lt";
+      const chip = document.getElementById("outLangChip");
+      if(chip){
+        chip.textContent = outLang === "both" ? (lang==="lt" ? "LT + EN" : "LT + EN") : outLang.toUpperCase();
+        chip.className = "chip good";
+      }
+    }
+
+    // --- Navigation between steps ---
+    const steps = Array.from(document.querySelectorAll(".step"));
+    const panels = Array.from(document.querySelectorAll(".step-panel"));
+
+    function showStep(idx){
+      steps.forEach(s=>s.classList.toggle("active", Number(s.dataset.step)===idx));
+      panels.forEach(p=>p.style.display = (Number(p.dataset.panel)===idx ? "" : "none"));
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    steps.forEach(s=>{
+      s.addEventListener("click", ()=> showStep(Number(s.dataset.step)));
+    });
+
+    document.querySelectorAll("[data-next]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const nxt = Number(btn.getAttribute("data-next"));
+        showStep(nxt);
+      });
+    });
+    document.querySelectorAll("[data-prev]").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        const prv = Number(btn.getAttribute("data-prev"));
+        showStep(prv);
+      });
+    });
+
+    // --- Demo interactions ---
+    const mappingStatus = document.getElementById("mappingStatus");
+    const approveMappingBtn = document.getElementById("approveMappingBtn");
+    const simulateMappingFix = document.getElementById("simulateMappingFix");
+    const blockChip = document.getElementById("blockChip");
+    const stillBlocked = document.getElementById("stillBlocked");
+    const recheckStatus = document.getElementById("recheckStatus");
+    const applyAllFixes = document.getElementById("applyAllFixes");
+    const recheckBtn = document.getElementById("recheckBtn");
+    const approveCardsBtn = document.getElementById("approveCardsBtn");
+    const cardsApproval = document.getElementById("cardsApproval");
+    const approveTextBtn = document.getElementById("approveTextBtn");
+    const textsApproval = document.getElementById("textsApproval");
+    const cardsOkChip = document.getElementById("cardsOkChip");
+    const textsOkChip = document.getElementById("textsOkChip");
+    const outLangChip = document.getElementById("outLangChip");
+
+    function setChip(el, type, textKeyOrText){
+      if(!el) return;
+      el.className = "chip " + type;
+      const key = textKeyOrText;
+      el.textContent = (dict[lang] && dict[lang][key]) ? dict[lang][key] : textKeyOrText;
+    }
+
+    simulateMappingFix?.addEventListener("click", ()=>{
+      setChip(mappingStatus, "warn", (lang==="lt" ? "Pritaikyta (dar reikia patvirtinti)" : "Applied (still needs approval)"));
+    });
+
+    approveMappingBtn?.addEventListener("click", ()=>{
+      setChip(mappingStatus, "good", (lang==="lt" ? "Statusas: patvirtinta" : "Status: approved"));
+      // Update sidebar badge
+      const s2 = document.querySelector('.step[data-step="1"] .badge');
+      if(s2){ s2.className = "badge good"; s2.textContent = (lang==="lt" ? "Patvirtinta" : "Approved"); }
+    });
+
+    applyAllFixes?.addEventListener("click", ()=>{
+      setChip(stillBlocked, "good", (lang==="lt" ? "Kritinės klaidos sutvarkytos" : "Critical issues fixed"));
+      if(blockChip) setChip(blockChip, "good", (lang==="lt" ? "Eksportas: leidžiamas" : "Export: allowed"));
+      if(recheckStatus) setChip(recheckStatus, "good", (lang==="lt" ? "Eksportas: leidžiamas" : "Export: allowed"));
+      const s3 = document.querySelector('.step[data-step="2"] .badge');
+      if(s3){ s3.className = "badge good"; s3.textContent = (lang==="lt" ? "0 kritinių" : "0 critical"); }
+    });
+
+    recheckBtn?.addEventListener("click", ()=>{
+      const allowed = (recheckStatus?.className.includes("good"));
+      if(!allowed){
+        alert(lang==="lt" ? "Dar yra kritinių klaidų. Pritaikykite siūlomus sprendimus." : "Critical issues remain. Apply suggested fixes.");
+      }else{
+        alert(lang==="lt" ? "Perpatikrinta. Kritinių klaidų nėra." : "Re-checked. No critical issues.");
+      }
+    });
+
+    approveCardsBtn?.addEventListener("click", ()=>{
+      setChip(cardsApproval, "good", (lang==="lt" ? "Patvirtinta" : "Approved"));
+    });
+
+    const runGenBtn = document.getElementById("runGenBtn");
+    const genStatus = document.getElementById("genStatus");
+    const shortDescTA = document.getElementById("shortDescTA");
+    const seoTA = document.getElementById("seoTA");
+    const filterNotice = document.getElementById("filterNotice");
+
+    function sampleTexts(){
+      if((document.getElementById("contentLang")?.value || "lt") === "en"){
+        shortDescTA.value = "Straight-fit jeans for everyday wear. Durable denim with a comfortable cut.";
+        seoTA.value = "SEO Title: Men's straight-fit jeans | SEO Description: Durable denim jeans with a comfortable fit, ideal for daily styling.";
+      } else {
+        shortDescTA.value = "Tiesaus kirpimo džinsai kasdienai. Patvarus džinsas ir patogus siluetas.";
+        seoTA.value = "SEO Title: Vyriški tiesaus kirpimo džinsai | SEO Description: Patvarūs džinsiniai kelnės su patogiu kirpimu kasdieniam derinimui.";
+      }
+      filterNotice.style.display = "";
+    }
+
+    runGenBtn?.addEventListener("click", ()=>{
+      setChip(genStatus, "good", (lang==="lt" ? "Sugeneruota" : "Generated"));
+      sampleTexts();
+      const s5 = document.querySelector('.step[data-step="4"] .badge');
+      if(s5){ s5.className = "badge good"; s5.textContent = (lang==="lt" ? "Paruošta" : "Ready"); }
+    });
+
+    approveTextBtn?.addEventListener("click", ()=>{
+      setChip(textsApproval, "good", (lang==="lt" ? "Patvirtinta" : "Approved"));
+    });
+
+    // Update checklist icons based on approvals when entering final screen
+    function refreshFinalChips(){
+      const cardsApproved = cardsApproval?.className.includes("good");
+      const textsApproved = textsApproval?.className.includes("good");
+      if(cardsOkChip) cardsOkChip.textContent = cardsApproved ? "✅" : "⚠️";
+      if(textsOkChip) textsOkChip.textContent = textsApproved ? "✅" : "⚠️";
+    }
+
+    // Hook into step navigation
+    const originalShowStep = showStep;
+    showStep = function(idx){
+      originalShowStep(idx);
+      if(idx === 6) refreshFinalChips();
+      // Keep output language chip in sync
+      applyI18n();
+    };
+
+    // Mode selector affects UI hints (demo)
+    document.getElementById("modeSelect")?.addEventListener("change", (e)=>{
+      const val = e.target.value;
+      const hint = document.querySelector('.card[data-panel="0"] .actions .small');
+      if(!hint) return;
+      if(val === "review"){
+        hint.textContent = (lang==="lt" ? "Režimas: peržiūra visada – saugiausia naujiems tiekėjams." : "Mode: always review – safest for new suppliers.");
+      } else if(val === "flagged"){
+        hint.textContent = (lang==="lt" ? "Režimas: peržiūra tik „flag'intiems“ – greitas darbas su patvirtintais profiliais." : "Mode: flagged-only review – fast for approved profiles.");
+      } else {
+        hint.textContent = (lang==="lt" ? "Režimas: automatinis – galimas tik su aukštu confidence ir griežtais vartais." : "Mode: automatic – only with high confidence and strict gates.");
+      }
+    });
+
+    // Update output language chip when content language changes
+    document.getElementById("contentLang")?.addEventListener("change", ()=>{
+      applyI18n();
+      if((document.getElementById("contentLang")?.value || "lt") === "en"){
+        outLangChip.textContent = "EN";
+      }
+    });
+
+    // Help modal
+    const modal = document.getElementById("modal");
+    document.getElementById("helpBtn")?.addEventListener("click", ()=>{ modal.style.display=""; });
+    document.getElementById("closeModal")?.addEventListener("click", ()=>{ modal.style.display="none"; });
+    modal?.addEventListener("click", (e)=>{ if(e.target === modal) modal.style.display="none"; });
+
+    // Language toggle
+    document.getElementById("langBtn")?.addEventListener("click", ()=>{
+      lang = (lang === "lt") ? "en" : "lt";
+      applyI18n();
+    });
+
+    // "Download mockup" - triggers download of current HTML as a file (client-side)
+    document.getElementById("exportBtn")?.addEventListener("click", ()=>{
+      const html = "<!DOCTYPE html>\\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], {type:"text/html;charset=utf-8"});
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "membershop_ai_import_ui_mockup.html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+
+    // Cosmetic demo buttons
+    document.getElementById("useDemoBtn")?.addEventListener("click", ()=>{
+      alert(lang==="lt" ? "Demo failas įkeltas (maketas)." : "Demo file loaded (mock).");
+    });
+    document.getElementById("chooseFileBtn")?.addEventListener("click", ()=>{
+      alert(lang==="lt" ? "Čia būtų failo pasirinkimo dialogas." : "This would open a file picker.");
+    });
+    document.getElementById("downloadXlsxBtn")?.addEventListener("click", ()=>{
+      alert(lang==="lt" ? "Čia būtų sugeneruoto XLSX atsisiuntimas." : "This would download the generated XLSX.");
+    });
+    document.getElementById("previewGenBtn")?.addEventListener("click", ()=>{
+      sampleTexts();
+      alert(lang==="lt" ? "Parodytas vienos prekės pavyzdys." : "Showing a single product preview.");
+    });
+
+    // Initialize
+    applyI18n();
+  </script>
+</body>
+</html>
